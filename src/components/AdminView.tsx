@@ -33,7 +33,23 @@ import { EmptyState } from './ui/Primitives';
 
 type AdminDecisionStatus = 'under_review' | 'info_required' | 'verified' | 'rejected';
 
-export const AdminView: React.FC<{ onViewOrder?: (orderId: string) => void }> = ({ onViewOrder }) => {
+export const AdminView: React.FC<{
+  onViewOrder?: (orderId: string) => void;
+  onOpenLogistics?: () => void;
+  onOpenAi?: () => void;
+  onOpenRevenue?: () => void;
+  onOpenCommunity?: () => void;
+  onOpenOrganizations?: () => void;
+  onOpenGovernment?: () => void;
+}> = ({
+  onViewOrder,
+  onOpenLogistics,
+  onOpenAi,
+  onOpenRevenue,
+  onOpenCommunity,
+  onOpenOrganizations,
+  onOpenGovernment,
+}) => {
   const { firebaseUser, isAdmin, settings, refreshProfiles } = useAuth();
   const [profiles, setProfiles] = useState<PublicProfile[]>([]);
   const [verifications, setVerifications] = useState<FarmerVerification[]>([]);
@@ -207,14 +223,72 @@ export const AdminView: React.FC<{ onViewOrder?: (orderId: string) => void }> = 
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#E0E5DC] pb-5">
-        <h1 className="text-3xl font-semibold tracking-tight text-[#142119]">
-          Administrator Console
-        </h1>
-        <p className="mt-1 text-sm text-[#4E5D53]">
-          Manual farmer verification review, configurable pricing &amp; delivery fees, moderation,
-          and live ecosystem status.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E0E5DC] pb-5">
+        <div>
+          <h1 className="text-3xl font-semibold tracking-tight text-[#142119]">
+            Administrator Console
+          </h1>
+          <p className="mt-1 text-sm text-[#4E5D53]">
+            Manual farmer verification review, configurable pricing &amp; delivery fees, moderation,
+            and live ecosystem status.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {onOpenLogistics && (
+            <button
+              type="button"
+              onClick={onOpenLogistics}
+              className="rounded-lg bg-[#14532D] px-4 py-2 text-xs font-medium text-white hover:bg-[#0F3F22]"
+            >
+              Open Logistics Control Center
+            </button>
+          )}
+          {onOpenAi && (
+            <button
+              type="button"
+              onClick={onOpenAi}
+              className="rounded-lg border border-[#14532D]/35 bg-[#ECFDF3] px-4 py-2 text-xs font-medium text-[#14532D] hover:bg-[#DCFCE7]"
+            >
+              Open AI Management
+            </button>
+          )}
+          {onOpenRevenue && (
+            <button
+              type="button"
+              onClick={onOpenRevenue}
+              className="rounded-lg border border-[#14532D]/35 bg-white px-4 py-2 text-xs font-medium text-[#14532D] hover:bg-[#ECFDF3]"
+            >
+              Open Revenue Dashboard
+            </button>
+          )}
+          {onOpenCommunity && (
+            <button
+              type="button"
+              onClick={onOpenCommunity}
+              className="rounded-lg border border-[#E0E5DC] bg-white px-4 py-2 text-xs font-medium text-[#142119] hover:bg-[#FAFAF5]"
+            >
+              Open Community
+            </button>
+          )}
+          {onOpenOrganizations && (
+            <button
+              type="button"
+              onClick={onOpenOrganizations}
+              className="rounded-lg border border-[#E0E5DC] bg-white px-4 py-2 text-xs font-medium text-[#142119] hover:bg-[#FAFAF5]"
+            >
+              Open Organizations
+            </button>
+          )}
+          {onOpenGovernment && (
+            <button
+              type="button"
+              onClick={onOpenGovernment}
+              className="rounded-lg border border-[#14532D]/35 bg-[#ECFDF3] px-4 py-2 text-xs font-medium text-[#14532D] hover:bg-[#DCFCE7]"
+            >
+              Gov &amp; Review Portal
+            </button>
+          )}
+        </div>
       </div>
 
       {msg && (

@@ -31,6 +31,16 @@ import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { OrderDetailPage } from './pages/OrderDetailPage';
 import { HelpCenterPage, PrivacyPolicyPage, TermsPage } from './pages/LegalPages';
+import { CoconutGuidePage } from './pages/CoconutGuidePage';
+import { RiderRegisterPage } from './pages/RiderRegisterPage';
+import { RiderDashboardPage } from './pages/RiderDashboardPage';
+import { DeliveryTrackingPage } from './pages/DeliveryTrackingPage';
+import { AdminLogisticsPage } from './pages/AdminLogisticsPage';
+import { AdminAiPage } from './pages/AdminAiPage';
+import { AdminRevenuePage } from './pages/AdminRevenuePage';
+import { CommunityPortalPage } from './pages/CommunityPortalPage';
+import { OrganizationsPortalPage } from './pages/OrganizationsPortalPage';
+import { GovernmentPortalPage } from './pages/GovernmentPortalPage';
 import { Header } from './components/shared/Header';
 import { Footer } from './components/shared/Footer';
 import { ProtectedRoute } from './components/shared/ProtectedRoute';
@@ -69,15 +79,30 @@ const KNOWN_PATHS = new Set([
   '/terms',
   '/dashboard',
   '/dashboard/products',
+  '/dashboard/farm-management',
+  '/dashboard/farm-management/coconut-guide',
+  '/dashboard/ai-assistant',
   '/cart',
   '/checkout',
   '/orders',
+  '/rider/register',
+  '/rider/dashboard',
+  '/admin/logistics',
+  '/admin/ai',
+  '/admin/revenue',
+  '/community',
+  '/organizations',
+  '/cooperatives',
+  '/government',
+  '/government/dashboard',
 ]);
 
 const FARMER_PROFILE_PATH_RE = /^\/farmers\/([a-zA-Z0-9_-]+)$/;
 const STOREFRONT_PATH_RE = /^\/store\/([a-zA-Z0-9_-]+)$/;
 const PRODUCT_DETAIL_PATH_RE = /^\/product\/([a-zA-Z0-9_-]+)$/;
 const ORDER_DETAIL_PATH_RE = /^\/orders\/([a-zA-Z0-9_-]+)$/;
+const DELIVERY_PATH_RE = /^\/delivery\/([a-zA-Z0-9_-]+)$/;
+const COOP_DETAIL_PATH_RE = /^\/cooperatives\/([a-zA-Z0-9_-]+)$/;
 
 function normalizePath(raw: string): string {
   const clean = raw.replace(/\/+$/, '') || '/';
@@ -86,6 +111,8 @@ function normalizePath(raw: string): string {
   if (STOREFRONT_PATH_RE.test(clean)) return clean;
   if (PRODUCT_DETAIL_PATH_RE.test(clean)) return clean;
   if (ORDER_DETAIL_PATH_RE.test(clean)) return clean;
+  if (DELIVERY_PATH_RE.test(clean)) return clean;
+  if (COOP_DETAIL_PATH_RE.test(clean)) return clean;
   return '/';
 }
 
@@ -104,9 +131,15 @@ const AppShell: React.FC = () => {
   } = useAuth();
 
   const [path, setPath] = useState<string>(() => normalizePath(window.location.pathname));
-  const [dashTab, setDashTab] = useState<AppView>(() =>
-    normalizePath(window.location.pathname) === '/dashboard/products' ? 'my_products' : 'dashboard'
-  );
+  const [dashTab, setDashTab] = useState<AppView>(() => {
+    const initial = normalizePath(window.location.pathname);
+    if (initial === '/dashboard/products') return 'my_products';
+    if (initial === '/dashboard/farm-management' || initial === '/dashboard/farm-management/coconut-guide') {
+      return 'farm_manager';
+    }
+    if (initial === '/dashboard/ai-assistant') return 'assistant';
+    return 'dashboard';
+  });
   const [profileSection, setProfileSection] = useState<ProfileSection | null>(null);
   const [marketCategory, setMarketCategory] = useState<ProductCategory | 'all'>('all');
   const [marketSellerId, setMarketSellerId] = useState<string | null>(null);
@@ -119,6 +152,13 @@ const AppShell: React.FC = () => {
       const next = normalizePath(window.location.pathname);
       setPath(next);
       if (next === '/dashboard/products') setDashTab('my_products');
+      else if (next === '/dashboard/farm-management' || next === '/dashboard/farm-management/coconut-guide') {
+        setDashTab('farm_manager');
+      } else if (next === '/dashboard/ai-assistant') {
+        setDashTab('assistant');
+      } else if (next === '/dashboard') {
+        setDashTab('dashboard');
+      }
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -131,6 +171,7 @@ const AppShell: React.FC = () => {
     if (window.location.pathname !== normalized) {
       window.history.pushState({}, '', normalized);
     }
+    if (normalized === '/dashboard/ai-assistant') setDashTab('assistant');
     setPath(normalized);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -138,7 +179,11 @@ const AppShell: React.FC = () => {
   const openDashboardView = (tab: AppView, section?: ProfileSection) => {
     setDashTab(tab);
     setProfileSection(section ?? null);
-    navigate(tab === 'my_products' ? '/dashboard/products' : tab === 'orders' ? '/orders' : '/dashboard');
+    if (tab === 'my_products') navigate('/dashboard/products');
+    else if (tab === 'farm_manager') navigate('/dashboard/farm-management');
+    else if (tab === 'assistant') navigate('/dashboard/ai-assistant');
+    else if (tab === 'orders') navigate('/orders');
+    else navigate('/dashboard');
   };
 
   const farmerProfileMatch = FARMER_PROFILE_PATH_RE.exec(path);
@@ -149,6 +194,10 @@ const AppShell: React.FC = () => {
   const activeProductId = productDetailMatch?.[1] ?? null;
   const orderDetailMatch = ORDER_DETAIL_PATH_RE.exec(path);
   const activeOrderId = orderDetailMatch?.[1] ?? null;
+  const deliveryMatch = DELIVERY_PATH_RE.exec(path);
+  const activeDeliveryId = deliveryMatch?.[1] ?? null;
+  const coopDetailMatch = COOP_DETAIL_PATH_RE.exec(path);
+  const activeCoopId = coopDetailMatch?.[1] ?? null;
 
   const dashNavItems: { id: AppView; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
     { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
@@ -166,7 +215,13 @@ const AppShell: React.FC = () => {
   ];
 
   // Protected /dashboard workspace preserving all existing modules
-  if (path === '/dashboard' || path === '/dashboard/products') {
+  if (
+    path === '/dashboard' ||
+    path === '/dashboard/products' ||
+    path === '/dashboard/farm-management' ||
+    path === '/dashboard/farm-management/coconut-guide' ||
+    path === '/dashboard/ai-assistant'
+  ) {
     return (
       <ProtectedRoute onRedirectLogin={() => navigate('/login')}>
         <div className="flex min-h-screen bg-[#FAFAF5] text-[#142119]">
@@ -307,9 +362,27 @@ const AppShell: React.FC = () => {
                   onViewOrder={(orderId) => navigate(`/orders/${orderId}`)}
                 />
               )}
-              {dashTab === 'farm_manager' && <FarmManagerView onSignIn={() => navigate('/login')} />}
-              {dashTab === 'delivery' && <DeliveryView onSignIn={() => navigate('/login')} />}
-              {dashTab === 'assistant' && <AssistantView />}
+              {dashTab === 'farm_manager' &&
+                (path === '/dashboard/farm-management/coconut-guide' ? (
+                  <CoconutGuidePage onBack={() => navigate('/dashboard/farm-management')} />
+                ) : (
+                  <FarmManagerView
+                    onSignIn={() => navigate('/login')}
+                    onNavigate={navigate}
+                  />
+                ))}
+              {dashTab === 'delivery' && (
+                <DeliveryView
+                  onSignIn={() => navigate('/login')}
+                  onNavigate={navigate}
+                />
+              )}
+              {dashTab === 'assistant' && (
+                <AssistantView
+                  onSignIn={() => navigate('/login')}
+                  onNavigate={navigate}
+                />
+              )}
               {dashTab === 'community' && <CommunityView onSignIn={() => navigate('/login')} />}
               {dashTab === 'revenue' && <RevenueView onSignIn={() => navigate('/login')} />}
               {dashTab === 'profile' && (
@@ -320,7 +393,15 @@ const AppShell: React.FC = () => {
                 />
               )}
               {dashTab === 'admin' && (
-                <AdminView onViewOrder={(orderId) => navigate(`/orders/${orderId}`)} />
+                <AdminView
+                  onViewOrder={(orderId) => navigate(`/orders/${orderId}`)}
+                  onOpenLogistics={() => navigate('/admin/logistics')}
+                  onOpenAi={() => navigate('/admin/ai')}
+                  onOpenRevenue={() => navigate('/admin/revenue')}
+                  onOpenCommunity={() => navigate('/community')}
+                  onOpenOrganizations={() => navigate('/organizations')}
+                  onOpenGovernment={() => navigate('/government/dashboard')}
+                />
               )}
             </main>
 
@@ -335,7 +416,7 @@ const AppShell: React.FC = () => {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setDashTab(item.id)}
+                  onClick={() => openDashboardView(item.id)}
                   className={`flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium ${
                     dashTab === item.id ? 'text-[#14532D]' : 'text-[#4E5D53]'
                   }`}
@@ -490,6 +571,45 @@ const AppShell: React.FC = () => {
         {activeOrderId && (
           <ProtectedRoute onRedirectLogin={() => navigate('/login')}>
             <OrderDetailPage orderId={activeOrderId} onNavigate={navigate} />
+          </ProtectedRoute>
+        )}
+        {path === '/rider/register' && <RiderRegisterPage onNavigate={navigate} />}
+        {path === '/rider/dashboard' && (
+          <ProtectedRoute onRedirectLogin={() => navigate('/login')}>
+            <RiderDashboardPage onNavigate={navigate} />
+          </ProtectedRoute>
+        )}
+        {activeDeliveryId && (
+          <ProtectedRoute onRedirectLogin={() => navigate('/login')}>
+            <DeliveryTrackingPage deliveryId={activeDeliveryId} onNavigate={navigate} />
+          </ProtectedRoute>
+        )}
+        {path === '/admin/logistics' && (
+          <ProtectedRoute onRedirectLogin={() => navigate('/login')}>
+            <AdminLogisticsPage onNavigate={navigate} />
+          </ProtectedRoute>
+        )}
+        {path === '/admin/ai' && (
+          <ProtectedRoute onRedirectLogin={() => navigate('/login')}>
+            <AdminAiPage onNavigate={navigate} />
+          </ProtectedRoute>
+        )}
+        {path === '/admin/revenue' && (
+          <ProtectedRoute onRedirectLogin={() => navigate('/login')}>
+            <AdminRevenuePage onNavigate={navigate} />
+          </ProtectedRoute>
+        )}
+        {path === '/community' && <CommunityPortalPage onNavigate={navigate} />}
+        {(path === '/organizations' || path === '/cooperatives') && (
+          <OrganizationsPortalPage onNavigate={navigate} />
+        )}
+        {activeCoopId && (
+          <OrganizationsPortalPage selectedOrgId={activeCoopId} onNavigate={navigate} />
+        )}
+        {path === '/government' && <GovernmentPortalPage dashboardMode={false} onNavigate={navigate} />}
+        {path === '/government/dashboard' && (
+          <ProtectedRoute onRedirectLogin={() => navigate('/login')}>
+            <GovernmentPortalPage dashboardMode={true} onNavigate={navigate} />
           </ProtectedRoute>
         )}
       </main>

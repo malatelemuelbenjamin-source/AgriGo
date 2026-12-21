@@ -138,18 +138,27 @@ export async function executeCheckout(caller: VerifiedCaller, body: Record<strin
       };
     }
 
-    // 2. Read platform settings & all products atomically
-    const settingsSnap = await tx.get(adminDb.collection('settings').doc('platform'));
+    // 2. Read platform settings, delivery fee rules, optional monetization config & all products atomically
+    const [settingsSnap, feeRuleSnap, monetizationSnap] = await Promise.all([
+      tx.get(adminDb.collection('settings').doc('platform')),
+      tx.get(adminDb.collection('deliveryFeeRules').doc('marinduque')),
+      tx.get(adminDb.collection('monetizationConfig').doc('default')),
+    ]);
     const sData = settingsSnap.exists ? settingsSnap.data() : {};
+    const fRule = feeRuleSnap.exists ? feeRuleSnap.data()! : null;
+    const mCfg = monetizationSnap.exists ? monetizationSnap.data()! : null;
     const commissionRatePct = Number.isFinite(Number(sData?.commissionRatePct))
       ? Math.max(0, Math.min(25, Number(sData?.commissionRatePct)))
       : DEFAULT_SETTINGS.commissionRatePct;
-    const baseDeliveryFee = Number.isFinite(Number(sData?.baseDeliveryFee))
-      ? Math.max(0, Number(sData?.baseDeliveryFee))
+    const baseDeliveryFee = Number.isFinite(Number(fRule?.sameMunicipalityBaseFee ?? sData?.baseDeliveryFee))
+      ? Math.max(0, Number(fRule?.sameMunicipalityBaseFee ?? sData?.baseDeliveryFee))
       : DEFAULT_SETTINGS.baseDeliveryFee;
-    const crossMunicipalityFee = Number.isFinite(Number(sData?.crossMunicipalityFee))
-      ? Math.max(0, Number(sData?.crossMunicipalityFee))
+    const crossMunicipalityFee = Number.isFinite(Number(fRule?.crossMunicipalityBaseFee ?? sData?.crossMunicipalityFee))
+      ? Math.max(0, Number(fRule?.crossMunicipalityBaseFee ?? sData?.crossMunicipalityFee))
       : DEFAULT_SETTINGS.crossMunicipalityFee;
+    const logFeeEnabled = Boolean(mCfg?.logisticsPlatformFeeEnabled);
+    const logFeeFlat = logFeeEnabled ? Math.max(0, Number(mCfg?.logisticsPlatformFeeFlat || 0)) : 0;
+    const logFeePct = logFeeEnabled ? Math.max(0, Math.min(30, Number(mCfg?.logisticsPlatformFeePct || 0))) : 0;
 
     const prodRefs = productEntries.map(([pid]) => adminDb.collection('products').doc(pid));
     const prodSnaps = await Promise.all(prodRefs.map((ref) => tx.get(ref)));
@@ -190,7 +199,7 @@ export async function executeCheckout(caller: VerifiedCaller, body: Record<strin
       if (p.harvestStatus !== 'available_now') {
         throw new HttpError(
           409,
-          `"${p.title}" is an upcoming harvest listing (${p.harvestStatus.replace(/_/g, ' ')}) and not yet confirmed stock for checkout. Use Send Inquiry instead.`,
+          `"${p.title}" is an upcoming harvest listing (${String(p.harvestStatus || 'unconfirmed').replace(/_/g, ' ')}) and not yet confirmed stock for checkout. Use Send Inquiry instead.`,
           'NOT_CONFIRMED_STOCK'
         );
       }
@@ -282,13 +291,37 @@ export async function executeCheckout(caller: VerifiedCaller, body: Record<strin
 
       const subtotal = roundMoney(lines.reduce((s, l) => s + l.lineSubtotal, 0));
       const pickupMuni = lines[0].municipality || 'Boac';
-      const deliveryFee =
-        deliveryMethod === 'delivery'
-          ? pickupMuni === municipality
-            ? baseDeliveryFee
-            : crossMunicipalityFee
+      let deliveryFee = 0;
+      if (deliveryMethod === 'delivery') {
+        const destCov = fRule?.municipalityCoverage?.[municipality];
+        const pickCov = fRule?.municipalityCoverage?.[pickupMuni];
+        if (destCov && destCov.enabled === false) {
+          throw new HttpError(409, `Delivery coverage to ${municipality} is currently paused.`);
+        }
+        if (pickCov && pickCov.enabled === false) {
+          throw new HttpError(409, `Pickup coverage from ${pickupMuni} is currently paused.`);
+        }
+        const pairKey1 = `${pickupMuni}__${municipality}`;
+        const pairKey2 = `${municipality}__${pickupMuni}`;
+        if (fRule?.pairOverrides && Number.isFinite(Number(fRule.pairOverrides[pairKey1]))) {
+          deliveryFee = roundMoney(Math.max(0, Number(fRule.pairOverrides[pairKey1])));
+        } else if (fRule?.pairOverrides && Number.isFinite(Number(fRule.pairOverrides[pairKey2]))) {
+          deliveryFee = roundMoney(Math.max(0, Number(fRule.pairOverrides[pairKey2])));
+        } else if (destCov) {
+          deliveryFee = roundMoney(
+            pickupMuni === municipality
+              ? Math.max(0, Number(destCov.baseFee ?? baseDeliveryFee))
+              : Math.max(0, Number(destCov.crossFee ?? crossMunicipalityFee))
+          );
+        } else {
+          deliveryFee = pickupMuni === municipality ? baseDeliveryFee : crossMunicipalityFee;
+        }
+      }
+      const platformLogisticsFee =
+        deliveryMethod === 'delivery' && logFeeEnabled
+          ? roundMoney(logFeeFlat + (deliveryFee * logFeePct) / 100)
           : 0;
-      const totalAmount = roundMoney(subtotal + deliveryFee);
+      const totalAmount = roundMoney(subtotal + deliveryFee + platformLogisticsFee);
       const commissionAmount = roundMoney((subtotal * commissionRatePct) / 100);
       const farmerProceeds = roundMoney(subtotal - commissionAmount);
 
@@ -333,6 +366,7 @@ export async function executeCheckout(caller: VerifiedCaller, body: Record<strin
         })),
         subtotal,
         deliveryFee,
+        platformLogisticsFee,
         totalAmount,
         commissionRate: commissionRatePct,
         commissionAmount,
@@ -414,21 +448,38 @@ export async function executeCheckout(caller: VerifiedCaller, body: Record<strin
         });
       }
 
-      // Open delivery request for local delivery
+      // Open delivery request for local delivery (Phase 6 server-controlled lifecycle)
       if (deliveryMethod === 'delivery') {
         const delId = `del_${orderId}`;
         tx.set(adminDb.collection('deliveries').doc(delId), {
+          deliveryRefCode: `DLV-${orderId.slice(-6).toUpperCase()}`,
           orderId,
           orderCode,
           buyerId: caller.uid,
+          buyerName,
+          buyerPhone: contactPhone,
           sellerId,
+          sellerName: primary.sellerName,
+          pickupMunicipality: pickupMuni,
+          destinationMunicipality: municipality,
           pickupLocation: `${pickupMuni}, Marinduque`,
           destination: `${barangay}, ${municipality} (${addressLine})`.slice(0, 240),
           fee: deliveryFee,
-          status: 'open',
+          status: 'awaiting_assignment',
           gpsConsent: false,
           createdAt: now,
           updatedAt: now,
+        });
+        tx.set(adminDb.collection('deliveryStatusHistory').doc(`dsh_init_${orderId}`), {
+          deliveryId: delId,
+          orderId,
+          fromStatus: '',
+          toStatus: 'awaiting_assignment',
+          actorUid: caller.uid,
+          actorRole: 'buyer',
+          note: 'Delivery request created automatically at checkout.',
+          at: Timestamp.now().toMillis(),
+          createdAt: now,
         });
       }
 
@@ -664,13 +715,17 @@ export async function transitionOrderStatus(
       adminDb.collection('products').doc(String(it.productId))
     );
     const commRef = nextStatus === 'completed' ? adminDb.collection('commissions').doc(`comm_${orderId}`) : null;
+    const revCommRef = nextStatus === 'completed' ? adminDb.collection('revenueLedger').doc(`rev_comm_${orderId}`) : null;
+    const revLogFeeRef = nextStatus === 'completed' ? adminDb.collection('revenueLedger').doc(`rev_logfee_${orderId}`) : null;
     const groupRef = order.checkoutGroupId
       ? adminDb.collection('checkoutGroups').doc(String(order.checkoutGroupId))
       : null;
 
-    const [releaseSnaps, commSnap, groupSnap, adminsSnap] = await Promise.all([
+    const [releaseSnaps, commSnap, revCommSnap, revLogFeeSnap, groupSnap, adminsSnap] = await Promise.all([
       Promise.all(releaseRefs.map((r) => tx.get(r))),
       commRef ? tx.get(commRef) : Promise.resolve(null),
+      revCommRef ? tx.get(revCommRef) : Promise.resolve(null),
+      revLogFeeRef ? tx.get(revLogFeeRef) : Promise.resolve(null),
       groupRef ? tx.get(groupRef) : Promise.resolve(null),
       nextStatus === 'disputed' ? tx.get(adminDb.collection('admins').limit(10)) : Promise.resolve(null),
     ]);
@@ -725,25 +780,63 @@ export async function transitionOrderStatus(
       }
     }
 
-    // Idempotent commission ledger on completed
-    if (nextStatus === 'completed' && commRef && commSnap && !commSnap.exists) {
+    // Idempotent commission ledger + immutable Phase 8 revenueLedger on completed
+    if (nextStatus === 'completed' && commRef && commSnap) {
       const commRate = Number(order.commissionRate ?? DEFAULT_SETTINGS.commissionRatePct);
       const grossAmount = Number(order.subtotal ?? 0);
       const commissionAmount = roundMoney((grossAmount * commRate) / 100);
       const farmerProceeds = roundMoney(grossAmount - commissionAmount);
-      tx.set(commRef, {
-        orderId,
-        orderCode: order.orderCode,
-        sellerId: order.sellerId,
-        buyerId: order.buyerId,
-        grossAmount,
-        commissionRate: commRate,
-        commissionAmount,
-        farmerProceeds,
-        status: 'recorded',
-        createdAt: now,
-        updatedAt: now,
-      });
+      const platLogFee = roundMoney(Math.max(0, Number(order.platformLogisticsFee ?? 0)));
+
+      if (!commSnap.exists) {
+        tx.set(commRef, {
+          orderId,
+          orderCode: order.orderCode,
+          sellerId: order.sellerId,
+          buyerId: order.buyerId,
+          grossAmount,
+          commissionRate: commRate,
+          commissionAmount,
+          farmerProceeds,
+          status: 'recorded',
+          createdAt: now,
+          updatedAt: now,
+        });
+      }
+      if (revCommRef && revCommSnap && !revCommSnap.exists && commissionAmount > 0) {
+        tx.set(revCommRef, {
+          id: revCommRef.id,
+          sourceType: 'commission',
+          entryType: 'revenue',
+          amount: commissionAmount,
+          currency: 'PHP',
+          referenceId: orderId,
+          orderCode: String(order.orderCode || ''),
+          partyUid: String(order.sellerId || ''),
+          municipality: String(order.pickupMunicipality || order.deliveryMunicipality || 'Boac'),
+          paymentMethod: String(order.paymentMethod || 'cod'),
+          note: `Order commission (${commRate}%) on completed order ${order.orderCode}.`,
+          actorUid: caller.uid,
+          createdAt: now,
+        });
+      }
+      if (revLogFeeRef && revLogFeeSnap && !revLogFeeSnap.exists && platLogFee > 0) {
+        tx.set(revLogFeeRef, {
+          id: revLogFeeRef.id,
+          sourceType: 'logistics_service_fee',
+          entryType: 'revenue',
+          amount: platLogFee,
+          currency: 'PHP',
+          referenceId: orderId,
+          orderCode: String(order.orderCode || ''),
+          partyUid: String(order.buyerId || ''),
+          municipality: String(order.deliveryMunicipality || 'Boac'),
+          paymentMethod: String(order.paymentMethod || 'cod'),
+          note: `Optional platform logistics service fee on completed order ${order.orderCode}.`,
+          actorUid: caller.uid,
+          createdAt: now,
+        });
+      }
     }
 
     tx.update(orderRef, orderUpdates);
@@ -928,7 +1021,8 @@ export async function updateOrderPayment(
       }
       confirmedBy = caller.uid;
       const commRef = adminDb.collection('commissions').doc(`comm_${orderId}`);
-      const commSnap = await tx.get(commRef);
+      const adjLedgerRef = adminDb.collection('revenueLedger').doc(`adj_comm_${orderId}_${action}`);
+      const [commSnap, adjLedgerSnap] = await Promise.all([tx.get(commRef), tx.get(adjLedgerRef)]);
       if (commSnap.exists) {
         tx.update(commRef, {
           status: action === 'refund' ? 'refunded' : 'adjusted',
@@ -936,6 +1030,32 @@ export async function updateOrderPayment(
           adjustmentNote: note.slice(0, 300),
           updatedAt: now,
         });
+      }
+      if (!adjLedgerSnap.exists) {
+        const commRate = Number(order.commissionRate ?? DEFAULT_SETTINGS.commissionRatePct);
+        const origComm = roundMoney(Number(order.commissionAmount ?? (Number(order.subtotal || 0) * commRate) / 100));
+        const ratio =
+          action === 'refund'
+            ? 1
+            : Math.min(1, Math.max(0, Number(refundAmount || 0) / Math.max(1, Number(order.totalAmount || 1))));
+        const commReversal = roundMoney(origComm * ratio);
+        if (commReversal > 0) {
+          tx.set(adjLedgerRef, {
+            id: adjLedgerRef.id,
+            sourceType: 'commission_adjustment',
+            entryType: 'adjustment',
+            amount: -commReversal,
+            currency: 'PHP',
+            referenceId: orderId,
+            orderCode: String(order.orderCode || ''),
+            partyUid: String(order.sellerId || ''),
+            municipality: String(order.pickupMunicipality || order.deliveryMunicipality || 'Boac'),
+            paymentMethod: String(order.paymentMethod || 'cod'),
+            note: `Commission adjustment (${action}) on ${order.orderCode}: ${note.slice(0, 200)}`,
+            actorUid: caller.uid,
+            createdAt: now,
+          });
+        }
       }
     } else {
       throw new HttpError(400, 'Invalid payment action.');

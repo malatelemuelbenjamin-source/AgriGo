@@ -23,6 +23,7 @@ import {
   type CheckoutResult,
   type ServerCapabilities,
 } from '../lib/ordersApi';
+import { fetchFeeQuote } from '../lib/logisticsApi';
 import type { CartItem, DeliveryMethod } from '../lib/types';
 import { ResilientImage } from '../components/ui/Primitives';
 import { EmptyState } from '../components/shared/States';
@@ -68,6 +69,11 @@ export const CheckoutPage: React.FC<{
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<CheckoutResult | null>(null);
+  const [feeQuotes, setFeeQuotes] = useState<
+    Record<string, { fee: number; covered: boolean; reason?: string }>
+  >({});
+  const [feeDisclaimer, setFeeDisclaimer] = useState<string | null>(null);
+  const [coverageBlocked, setCoverageBlocked] = useState<string | null>(null);
 
   useEffect(() => {
     fetchOrderCapabilities().then(setCapabilities);
@@ -113,23 +119,71 @@ export const CheckoutPage: React.FC<{
     return Array.from(map.values());
   }, [cart]);
 
+  useEffect(() => {
+    if (deliveryMethod !== 'delivery' || sellerGroups.length === 0) {
+      setFeeQuotes({});
+      setCoverageBlocked(null);
+      return;
+    }
+    let cancelled = false;
+    fetchFeeQuote({
+      destinationMunicipality: municipality,
+      pickupMunicipalities: sellerGroups.map((g) => g.municipality),
+    })
+      .then((res) => {
+        if (cancelled) return;
+        const map: Record<string, { fee: number; covered: boolean; reason?: string }> = {};
+        let blocked: string | null = null;
+        res.quotes.forEach((q, idx) => {
+          const g = sellerGroups[idx];
+          if (g) {
+            map[g.sellerId] = { fee: q.fee, covered: q.covered, reason: q.reason };
+            if (!q.covered && !blocked) {
+              blocked = q.reason || `Delivery is currently paused for ${q.destinationMunicipality}.`;
+            }
+          }
+        });
+        setFeeQuotes(map);
+        setFeeDisclaimer(res.disclaimer || null);
+        setCoverageBlocked(blocked);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setFeeQuotes({});
+          setCoverageBlocked(null);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [deliveryMethod, municipality, sellerGroups]);
+
   const previewTotals = useMemo(() => {
     let subtotal = 0;
     let deliveryFee = 0;
     const perSeller = sellerGroups.map((g) => {
       const sSub = g.items.reduce((acc, it) => acc + it.price * it.quantity, 0);
+      const quoted = feeQuotes[g.sellerId];
       const sFee =
         deliveryMethod === 'delivery'
-          ? g.municipality === municipality
+          ? quoted
+            ? quoted.fee
+            : g.municipality === municipality
             ? settings.baseDeliveryFee
             : settings.crossMunicipalityFee
           : 0;
       subtotal += sSub;
       deliveryFee += sFee;
-      return { sellerId: g.sellerId, sellerName: g.farmName || g.sellerName, subtotal: sSub, deliveryFee: sFee, total: sSub + sFee };
+      return {
+        sellerId: g.sellerId,
+        sellerName: g.farmName || g.sellerName,
+        subtotal: sSub,
+        deliveryFee: sFee,
+        total: sSub + sFee,
+      };
     });
     return { subtotal, deliveryFee, grandTotal: subtotal + deliveryFee, perSeller };
-  }, [sellerGroups, deliveryMethod, municipality, settings]);
+  }, [sellerGroups, deliveryMethod, municipality, settings, feeQuotes]);
 
   if (!firebaseUser || !publicProfile) {
     return (
@@ -631,7 +685,11 @@ export const CheckoutPage: React.FC<{
                   </button>
                   <button
                     type="button"
-                    disabled={submitting || (capabilities !== null && !capabilities.serverTransactionsReady)}
+                    disabled={
+                      submitting ||
+                      Boolean(coverageBlocked) ||
+                      (capabilities !== null && !capabilities.serverTransactionsReady)
+                    }
                     onClick={handlePlaceOrder}
                     className="inline-flex items-center gap-2 rounded-lg bg-[#14532D] px-6 py-3 text-sm font-medium text-white hover:bg-[#0F3F22] disabled:opacity-50"
                   >
@@ -677,8 +735,14 @@ export const CheckoutPage: React.FC<{
                   <dd className="font-mono tabular-nums">{formatPHP(previewTotals.grandTotal)}</dd>
                 </div>
               </dl>
+              {coverageBlocked && deliveryMethod === 'delivery' && (
+                <div className="rounded-lg border border-[#9B2C2C]/30 bg-[#FFF5F5] p-3 text-xs text-[#9B2C2C]">
+                  {coverageBlocked}
+                </div>
+              )}
               <p className="text-[11px] text-[#4E5D53]">
-                Final totals are recalculated authoritatively on the server from live Firestore product records.
+                {feeDisclaimer ||
+                  'Final totals are recalculated authoritatively on the server from live Firestore product records and delivery rules.'}
               </p>
             </div>
           </aside>

@@ -7,6 +7,9 @@ const PUBLIC_NAV_LINKS = [
   { path: '/', label: 'Home' },
   { path: '/marketplace', label: 'Marketplace' },
   { path: '/farmers', label: 'Farmers' },
+  { path: '/community', label: 'Community' },
+  { path: '/organizations', label: 'Orgs' },
+  { path: '/government', label: 'Gov' },
   { path: '/about', label: 'About' },
   { path: '/contact', label: 'Contact' },
 ];
@@ -15,7 +18,7 @@ export const MainNavigation: React.FC<{
   currentPath: string;
   onNavigate: (path: string) => void;
 }> = ({ currentPath, onNavigate }) => (
-  <nav className="hidden items-center gap-6 text-sm font-medium text-[#4E5D53] md:flex" aria-label="Primary">
+  <nav className="hidden items-center gap-5 text-sm font-medium text-[#4E5D53] md:flex" aria-label="Primary">
     {PUBLIC_NAV_LINKS.map((link) => {
       const active = currentPath === link.path;
       return (

@@ -8,6 +8,7 @@ import {
   MapPin,
   Receipt,
   ShieldAlert,
+  Truck,
   Upload,
   Wallet,
 } from 'lucide-react';
@@ -28,6 +29,7 @@ import {
   updateServerOrderStatus,
   type ServerCapabilities,
 } from '../lib/ordersApi';
+import { requestOrderDeliveryAssignment } from '../lib/logisticsApi';
 import type { Order, OrderStatus, PaymentEvidence, PaymentRecord } from '../lib/types';
 import { Modal, ResilientImage } from '../components/ui/Primitives';
 import { EmptyState, ErrorState, LoadingState } from '../components/shared/States';
@@ -579,6 +581,42 @@ export const OrderDetailPage: React.FC<{
               </div>
             )}
           </dl>
+          {!isPickup && (
+            <div className="flex flex-wrap gap-2 border-t border-[#E0E5DC] pt-3">
+              <button
+                type="button"
+                onClick={() => onNavigate(`/delivery/del_${order.id}`)}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#14532D] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#0F3F22]"
+              >
+                <Truck className="h-3.5 w-3.5" />
+                Track Delivery
+              </button>
+              {isSeller && !['completed', 'cancelled'].includes(order.status) && (
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={async () => {
+                    setBusy(true);
+                    setActionErr(null);
+                    setActionMsg(null);
+                    try {
+                      await requestOrderDeliveryAssignment(order.id);
+                      setActionMsg('Delivery opened for approved AgriGo riders.');
+                    } catch (err) {
+                      setActionErr(
+                        err instanceof Error ? err.message : 'Unable to request rider assignment.'
+                      );
+                    } finally {
+                      setBusy(false);
+                    }
+                  }}
+                  className="rounded-lg border border-[#14532D]/35 px-3.5 py-2 text-xs font-medium text-[#14532D] hover:bg-[#ECFDF3] disabled:opacity-50"
+                >
+                  Request Rider Assignment
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
 

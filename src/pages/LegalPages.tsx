@@ -53,6 +53,17 @@ export const PrivacyPolicyPage: React.FC = () => (
       Uploaded photos submitted for AI crop observations are processed transiently and are not
       stored on AI servers.
     </p>
+    <p>
+      <strong>Data Retention &amp; Account Deletion:</strong> Operational farm, order, and financial
+      ledger records are retained for accounting and audit integrity. Users may request account
+      review or deletion through the Contact Support page. Automated self-service deletion is not
+      yet enabled in this release; verified requests are handled manually by AgriGo administrators.
+    </p>
+    <p>
+      <strong>Philippine Privacy Notice:</strong> AgriGo is designed with data minimization and role
+      isolation principles in mind. Formal compliance certification under the Data Privacy Act of
+      2012 (RA 10173) requires independent legal review before public nationwide launch.
+    </p>
   </div>
 );
 
@@ -65,8 +76,14 @@ export const TermsPage: React.FC = () => (
       only where transparently disclosed and confirmed.
     </p>
     <p>
-      AgriGo does not guarantee harvest yields, market prices, or business profits, and does not
-      claim official government affiliation without formal authorization.
+      <strong>Payment Processing Notice:</strong> Online card and e-wallet payment gateways are not
+      configured in this release. AgriGo does not collect card details or process automated online
+      card charges.
+    </p>
+    <p>
+      AgriGo does not guarantee harvest yields, market prices, assistance approvals, or business
+      profits, and does not claim official government partnership, endorsement, or integration
+      without formal documented authorization.
     </p>
     <p>
       Abusive content, misleading verification claims, or unsafe agricultural instructions may be
