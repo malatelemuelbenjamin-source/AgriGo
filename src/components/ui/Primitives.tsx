@@ -11,21 +11,39 @@ export const AgriGoLogo: React.FC<{ className?: string }> = ({ className = 'h-7 
     aria-hidden="true"
     className={className}
   >
-    <rect width="40" height="40" rx="10" fill="#1B4D3E" />
+    <rect width="40" height="40" rx="10" fill="#14532D" />
     <path
-      d="M20 30V18M20 18C20 12 24.5 9 30 9C30 15 26.8 18 20 18ZM20 21.5C20 16.5 16.2 13 10 13C10 18.8 13.6 21.5 20 21.5Z"
-      stroke="#FAFBF9"
+      d="M20 30V17.5M20 17.5C20 11.8 24.4 9 29.8 9C29.8 14.8 26.6 17.5 20 17.5ZM20 21C20 16.2 16.2 12.8 10.2 12.8C10.2 18.4 13.7 21 20 21Z"
+      stroke="#FAFAF5"
       strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
     <path
       d="M11.5 30.5C14.5 28.4 17.2 27.6 20 27.6C22.8 27.6 25.5 28.4 28.5 30.5"
-      stroke="#D9A05B"
-      strokeWidth="2.1"
+      stroke="#EAB308"
+      strokeWidth="2.2"
       strokeLinecap="round"
     />
   </svg>
+);
+
+export const SectionHeader: React.FC<{
+  kicker?: string;
+  title: string;
+  description?: string;
+  action?: React.ReactNode;
+}> = ({ kicker, title, description, action }) => (
+  <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div className="max-w-2xl">
+      {kicker && <p className="text-xs font-semibold tracking-wide text-[#795548]">{kicker}</p>}
+      <h2 className={`${kicker ? 'mt-2' : ''} text-2xl font-semibold tracking-tight text-[#142119] sm:text-3xl`}>
+        {title}
+      </h2>
+      {description && <p className="mt-2 text-sm leading-relaxed text-[#4E5D53]">{description}</p>}
+    </div>
+    {action && <div className="shrink-0">{action}</div>}
+  </div>
 );
 
 export const ResilientImage: React.FC<{
@@ -58,31 +76,55 @@ export const ResilientImage: React.FC<{
   if (!resolvedSrc || failed) {
     return (
       <div
-        className={`${aspectClass} ${className} flex flex-col items-center justify-center bg-[#ECFDF3]/70 text-[#14532D]`}
+        className={`${aspectClass} ${className} flex flex-col items-center justify-center bg-gradient-to-br from-[#F3F4EE] via-[#FAFAF5] to-[#ECFDF3]/60 text-[#14532D]`}
         role="img"
         aria-label={alt}
       >
-        <Sprout className="h-7 w-7 stroke-[1.5] opacity-65" />
-        <span className="mt-2 px-3 text-center text-[11px] font-medium text-[#4E5D53]">
-          {allowCategoryFallback ? alt : 'No product photo uploaded'}
+        <Sprout className="h-7 w-7 stroke-[1.4] opacity-55" />
+        <span className="mt-2 px-4 text-center text-[11px] font-medium text-[#4E5D53]">
+          {allowCategoryFallback ? alt : 'No photo uploaded yet'}
         </span>
       </div>
     );
   }
 
   return (
-    <div className={`${aspectClass} ${className} overflow-hidden bg-[#F2F5F2]`}>
+    <div className={`${aspectClass} ${className} overflow-hidden bg-[#F3F4EE]`}>
       <img
         src={resolvedSrc}
         alt={alt}
         referrerPolicy="no-referrer"
         loading="lazy"
         onError={() => setFailed(true)}
-        className="h-full w-full object-cover transition-transform duration-300"
+        className="h-full w-full object-cover transition-transform duration-300 ease-out"
       />
     </div>
   );
 };
+
+export const SkeletonCard: React.FC<{ aspectClass?: string }> = ({ aspectClass = 'aspect-[4/3]' }) => (
+  <div className="overflow-hidden rounded-xl border border-[#E0E5DC] bg-white">
+    <div className={`agrigo-skeleton w-full ${aspectClass}`} />
+    <div className="space-y-2.5 p-4">
+      <div className="agrigo-skeleton h-3 w-20 rounded" />
+      <div className="agrigo-skeleton h-4 w-3/4 rounded" />
+      <div className="agrigo-skeleton h-3 w-1/2 rounded" />
+      <div className="border-t border-[#E0E5DC] pt-3">
+        <div className="agrigo-skeleton h-5 w-24 rounded" />
+      </div>
+    </div>
+  </div>
+);
+
+export const SkeletonRow: React.FC = () => (
+  <div className="flex items-center justify-between gap-4 border-b border-[#E0E5DC] py-3.5">
+    <div className="flex-1 space-y-2">
+      <div className="agrigo-skeleton h-3.5 w-48 rounded" />
+      <div className="agrigo-skeleton h-3 w-32 rounded" />
+    </div>
+    <div className="agrigo-skeleton h-4 w-20 rounded" />
+  </div>
+);
 
 export const VerificationText: React.FC<{ status: VerificationStatus }> = ({ status }) => {
   const normalized =
@@ -95,7 +137,7 @@ export const VerificationText: React.FC<{ status: VerificationStatus }> = ({ sta
   if (normalized === 'verified') {
     return (
       <span className="inline-flex items-center gap-1 text-xs font-medium text-[#14532D]">
-        <CheckCircle2 className="h-3.5 w-3.5" />
+        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#15803D]" />
         Verified farmer
       </span>
     );
@@ -104,7 +146,7 @@ export const VerificationText: React.FC<{ status: VerificationStatus }> = ({ sta
     return <span className="text-xs font-medium text-[#713F12]">Under admin review</span>;
   }
   if (normalized === 'pending_review') {
-    return <span className="text-xs font-medium text-[#854D0E]">Pending review</span>;
+    return <span className="text-xs font-medium text-[#A16207]">Pending review</span>;
   }
   if (normalized === 'info_required') {
     return <span className="text-xs font-medium text-[#9A3412]">Additional info required</span>;
@@ -112,7 +154,7 @@ export const VerificationText: React.FC<{ status: VerificationStatus }> = ({ sta
   if (normalized === 'rejected') {
     return <span className="text-xs font-medium text-[#9B2C2C]">Needs revision</span>;
   }
-  return <span className="text-xs text-[#4E5D53]">Not verified yet</span>;
+  return <span className="text-xs text-[#68756C]">Unverified profile</span>;
 };
 
 export const EmptyState: React.FC<{
@@ -121,15 +163,17 @@ export const EmptyState: React.FC<{
   actionLabel?: string;
   onAction?: () => void;
 }> = ({ title, description, actionLabel, onAction }) => (
-  <div className="flex flex-col items-center justify-center rounded-xl border border-[#E0E6E1] bg-white px-6 py-12 text-center">
-    <Sprout className="h-8 w-8 stroke-[1.5] text-[#526056]" />
-    <h3 className="mt-3 text-lg font-semibold text-[#142119]">{title}</h3>
-    <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#526056]">{description}</p>
+  <div className="flex flex-col items-center justify-center rounded-xl border border-[#E0E5DC] bg-white px-6 py-12 text-center">
+    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F3F4EE] text-[#795548]">
+      <Sprout className="h-6 w-6 stroke-[1.5]" />
+    </div>
+    <h3 className="mt-4 text-lg font-semibold text-[#142119]">{title}</h3>
+    <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#4E5D53]">{description}</p>
     {actionLabel && onAction && (
       <button
         type="button"
         onClick={onAction}
-        className="mt-5 rounded-lg bg-[#1B4D3E] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#13382D] whitespace-nowrap"
+        className="mt-6 inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#14532D] px-5 py-2.5 text-sm font-medium text-white transition-all duration-150 hover:bg-[#0F3F22] active:scale-[0.985] whitespace-nowrap"
       >
         {actionLabel}
       </button>
@@ -157,17 +201,17 @@ export const Modal: React.FC<{
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#142119]/50 p-0 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#142119]/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="agrigo-modal-title"
       onClick={onClose}
     >
       <div
-        className={`max-h-[92vh] w-full ${maxWidthClass} overflow-y-auto rounded-t-2xl bg-white p-6 shadow-xl sm:rounded-2xl`}
+        className={`agrigo-enter max-h-[92vh] w-full ${maxWidthClass} overflow-y-auto rounded-t-2xl border border-[#E0E5DC] bg-white p-6 shadow-xl sm:rounded-2xl`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-5 flex items-center justify-between border-b border-[#E0E6E1] pb-4">
+        <div className="mb-5 flex items-center justify-between border-b border-[#E0E5DC] pb-4">
           <h2 id="agrigo-modal-title" className="text-xl font-semibold text-[#142119]">
             {title}
           </h2>
@@ -175,7 +219,7 @@ export const Modal: React.FC<{
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-2 text-[#526056] transition-colors hover:bg-[#F2F5F2] hover:text-[#142119]"
+            className="rounded-lg p-2 text-[#4E5D53] transition-colors hover:bg-[#F3F4EE] hover:text-[#142119]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -233,11 +277,11 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
           if (outcome === 'accepted') setIsInstalled(true);
           setDeferredPrompt(null);
         }}
-        className={`inline-flex items-center gap-2 rounded-lg border border-[#E0E6E1] bg-white font-medium text-[#142119] transition-colors hover:bg-[#F2F5F2] whitespace-nowrap shrink-0 ${
-          compact ? 'px-3 py-1.5 text-xs' : 'px-4 py-2 text-sm'
+        className={`inline-flex items-center gap-2 rounded-lg border border-[#E0E5DC] bg-white font-medium text-[#142119] transition-colors hover:bg-[#F3F4EE] whitespace-nowrap shrink-0 ${
+          compact ? 'px-3 py-1.5 text-xs' : 'min-h-[42px] px-4 py-2 text-sm'
         }`}
       >
-        <Download className="h-4 w-4 text-[#1B4D3E]" />
+        <Download className="h-4 w-4 text-[#14532D]" />
         Install App
       </button>
     );
@@ -249,13 +293,13 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
         <button
           type="button"
           onClick={() => setShowIOSGuide(true)}
-          className="inline-flex items-center gap-2 rounded-lg border border-[#E0E6E1] bg-white px-3 py-1.5 text-xs font-medium text-[#142119] hover:bg-[#F2F5F2] whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 rounded-lg border border-[#E0E5DC] bg-white px-3 py-1.5 text-xs font-medium text-[#142119] hover:bg-[#F3F4EE] whitespace-nowrap shrink-0"
         >
-          <Download className="h-3.5 w-3.5 text-[#1B4D3E]" />
+          <Download className="h-3.5 w-3.5 text-[#14532D]" />
           Install on iOS
         </button>
         <Modal open={showIOSGuide} title="Install AgriGo on iPhone or iPad" onClose={() => setShowIOSGuide(false)} maxWidthClass="max-w-sm">
-          <p className="text-sm leading-relaxed text-[#526056]">
+          <p className="text-sm leading-relaxed text-[#4E5D53]">
             1. Tap the <strong className="text-[#142119]">Share</strong> icon in Safari.<br />
             2. Scroll down and select <strong className="text-[#142119]">Add to Home Screen</strong>.<br />
             3. Launch AgriGo anytime right from your home screen.
@@ -287,8 +331,8 @@ export const OfflineIndicator: React.FC = () => {
   if (online) return null;
 
   return (
-    <div className="fixed bottom-20 left-4 z-50 flex items-center gap-2 rounded-lg bg-[#B86B11] px-4 py-2 text-xs font-medium text-white shadow-lg md:bottom-4">
-      <WifiOff className="h-4 w-4" />
+    <div className="fixed bottom-20 left-4 z-50 flex items-center gap-2 rounded-lg bg-[#A16207] px-4 py-2 text-xs font-medium text-white shadow-lg md:bottom-4">
+      <WifiOff className="h-4 w-4 shrink-0" />
       Offline mode — showing cached views until connection returns.
     </div>
   );
@@ -317,15 +361,15 @@ export class ErrorBoundary extends React.Component<
         // use raw message
       }
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#FAFBF9] p-6">
-          <div className="max-w-md rounded-xl border border-[#E0E6E1] bg-white p-8 text-center">
-            <Sprout className="mx-auto h-10 w-10 text-[#1B4D3E]" />
+        <div className="flex min-h-screen items-center justify-center bg-[#FAFAF5] p-6">
+          <div className="max-w-md rounded-2xl border border-[#E0E5DC] bg-white p-8 text-center">
+            <Sprout className="mx-auto h-10 w-10 text-[#14532D]" />
             <h1 className="mt-4 text-2xl font-semibold text-[#142119]">Something went wrong</h1>
-            <p className="mt-2 text-sm text-[#526056]">{friendly}</p>
+            <p className="mt-2 text-sm text-[#4E5D53]">{friendly}</p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-6 rounded-lg bg-[#1B4D3E] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#13382D]"
+              className="mt-6 rounded-lg bg-[#14532D] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0F3F22]"
             >
               Reload AgriGo
             </button>

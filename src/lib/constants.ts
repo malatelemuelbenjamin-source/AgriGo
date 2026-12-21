@@ -7,14 +7,18 @@ import type {
   VerificationStatus,
 } from './types';
 
-export const HERO_IMAGE = '/src/assets/images/hero_marinduque_farm_1797823879465.jpg';
+export const HERO_IMAGE = '/src/assets/images/hero_ph_agritech_1797855537463.jpg';
 export const INTERCROPPING_IMAGE = '/src/assets/images/coconut_intercropping_guide_1797823880745.jpg';
+export const COMMUNITY_IMAGE = '/src/assets/images/community_coop_gathering_1797855538777.jpg';
+export const LANDSCAPE_IMAGE = '/src/assets/images/hero_marinduque_farm_1797823879465.jpg';
 
 export const CATEGORY_IMAGES: Partial<Record<ProductCategory, string>> = {
   coconut: '/src/assets/images/cat_coconut_products_1797823878704.jpg',
   vegetables: '/src/assets/images/cat_fresh_vegetables_1797823878859.jpg',
   fruits: '/src/assets/images/cat_tropical_fruits_1797823880964.jpg',
   root_crops: '/src/assets/images/cat_root_crops_1797823880771.jpg',
+  rice_grains: '/src/assets/images/cat_rice_grains_1797855536260.jpg',
+  poultry_eggs: '/src/assets/images/cat_poultry_eggs_1797855539413.jpg',
 };
 
 export const MARINDUQUE_MUNICIPALITIES = [
@@ -67,6 +71,31 @@ export const ROLE_META: Record<UserRole, { label: string; description: string }>
   },
 };
 
+export const PUBLIC_USER_ROLES = [
+  'farmer',
+  'buyer',
+  'seller',
+  'rider',
+  'cooperative',
+  'organization',
+] as const;
+
+export const COMMUNITY_POST_KINDS = [
+  'discussion',
+  'tip',
+  'story',
+  'event',
+  'announcement',
+  'group_harvest',
+] as const;
+
+export const COOP_ORG_TYPES = [
+  'cooperative',
+  'association',
+  'lgu_partner',
+  'ngo',
+] as const;
+
 export const PRODUCT_CATEGORIES: {
   id: ProductCategory;
   label: string;
@@ -76,10 +105,10 @@ export const PRODUCT_CATEGORIES: {
   { id: 'coconut', label: 'Coconut and Coconut Products', shortLabel: 'Coconut', image: CATEGORY_IMAGES.coconut },
   { id: 'fruits', label: 'Fruits', shortLabel: 'Fruits', image: CATEGORY_IMAGES.fruits },
   { id: 'vegetables', label: 'Vegetables', shortLabel: 'Vegetables', image: CATEGORY_IMAGES.vegetables },
-  { id: 'rice_grains', label: 'Rice and Grains', shortLabel: 'Rice & Grains' },
+  { id: 'rice_grains', label: 'Rice and Grains', shortLabel: 'Rice & Grains', image: CATEGORY_IMAGES.rice_grains },
   { id: 'root_crops', label: 'Root Crops', shortLabel: 'Root Crops', image: CATEGORY_IMAGES.root_crops },
   { id: 'livestock', label: 'Livestock', shortLabel: 'Livestock' },
-  { id: 'poultry_eggs', label: 'Poultry and Eggs', shortLabel: 'Poultry & Eggs' },
+  { id: 'poultry_eggs', label: 'Poultry and Eggs', shortLabel: 'Poultry & Eggs', image: CATEGORY_IMAGES.poultry_eggs },
   { id: 'fish_seafood', label: 'Fish and Seafood', shortLabel: 'Fish & Seafood' },
   { id: 'herbs_spices', label: 'Herbs and Spices', shortLabel: 'Herbs & Spices' },
   { id: 'processed', label: 'Processed Agricultural Products', shortLabel: 'Processed Goods' },

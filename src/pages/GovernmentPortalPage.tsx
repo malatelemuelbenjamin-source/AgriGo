@@ -56,9 +56,10 @@ export const GovernmentPortalPage: React.FC<{
 
     return (
       <div className="mx-auto max-w-[1200px] space-y-6 px-5 py-8 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E0E5DC] pb-5">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E0E5DC] pb-6">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-[#142119]">Government Coordination Dashboard</h1>
+            <p className="text-xs font-medium text-[#795548]">AgriGo Coordination</p>
+            <h1 className="mt-1.5 font-display text-3xl font-semibold tracking-tight text-[#142119]">Government Coordination Dashboard</h1>
             <p className="mt-1 text-sm text-[#4E5D53]">Aggregated participation metrics only. Private farmer records are never exposed here.</p>
           </div>
           <button type="button" onClick={() => onNavigate('/government')} className="rounded-lg border border-[#E0E5DC] bg-white px-4 py-2 text-xs font-medium text-[#142119]">
@@ -203,13 +204,14 @@ export const GovernmentPortalPage: React.FC<{
   }
 
   return (
-    <div className="mx-auto max-w-[1200px] space-y-6 px-5 py-8 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E0E5DC] pb-5">
+    <div className="mx-auto max-w-[1200px] space-y-6 px-5 py-10 sm:px-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E0E5DC] pb-6">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-[#142119]">
+          <p className="text-xs font-medium text-[#795548]">Public Information Portal</p>
+          <h1 className="mt-1.5 font-display text-3xl font-semibold tracking-tight text-[#142119] sm:text-4xl">
             Government Information &amp; Coordination Portal
           </h1>
-          <p className="mt-1 text-sm text-[#4E5D53]">
+          <p className="mt-1.5 text-sm text-[#4E5D53]">
             Verified public agricultural advisories, approved participating offices, and coordination notices.
           </p>
         </div>
@@ -240,9 +242,10 @@ export const GovernmentPortalPage: React.FC<{
             (pub?.announcements ?? []).map((a) => (
               <article key={String(a.id)} className="rounded-xl border border-[#E0E5DC] bg-white p-5">
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="inline-flex items-center gap-1 rounded bg-[#ECFDF3] px-2 py-0.5 font-medium text-[#14532D]">
-                    <ShieldCheck className="h-3 w-3" /> Verified
+                  <span className="inline-flex items-center gap-1 font-medium text-[#14532D]">
+                    <ShieldCheck className="h-3.5 w-3.5" /> Verified
                   </span>
+                  <span className="text-[#4E5D53]">·</span>
                   <span className="font-medium text-[#142119]">{String(a.sourceName)}</span>
                   <span className="text-[#4E5D53]">· {String(a.municipality)}</span>
                 </div>

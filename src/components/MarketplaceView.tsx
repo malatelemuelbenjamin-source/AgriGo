@@ -289,12 +289,12 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#E0E6E1] pb-5 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#E0E5DC] pb-5 sm:flex-row sm:items-end">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight text-[#142119]">
             Agricultural Marketplace
           </h1>
-          <p className="mt-1 text-sm text-[#526056]">
+          <p className="mt-1 text-sm text-[#4E5D53]">
             Direct harvests from farmers, sellers, and cooperatives. Basic listings are free.
           </p>
         </div>
@@ -302,15 +302,15 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
           <button
             type="button"
             onClick={onOpenCart}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#E0E6E1] bg-white px-4 py-2 text-sm font-medium text-[#142119] hover:bg-[#F2F5F2] whitespace-nowrap"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#E0E5DC] bg-white px-4 py-2 text-sm font-medium text-[#142119] hover:bg-[#F3F4EE] whitespace-nowrap"
           >
-            <ShoppingBag className="h-4 w-4 text-[#1B4D3E]" />
+            <ShoppingBag className="h-4 w-4 text-[#14532D]" />
             View Cart
           </button>
           <button
             type="button"
             onClick={openCreateForm}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#1B4D3E] px-4 py-2 text-sm font-medium text-white hover:bg-[#13382D] whitespace-nowrap"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#14532D] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F3F22] whitespace-nowrap"
           >
             <Plus className="h-4 w-4" />
             Add Listing
@@ -319,7 +319,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
       </div>
 
       {toast && (
-        <div className="flex items-center justify-between rounded-lg border border-[#1B4D3E]/20 bg-[#EAF1EE] px-4 py-2.5 text-sm text-[#1B4D3E]">
+        <div className="flex items-center justify-between rounded-lg border border-[#14532D]/20 bg-[#EAF1EE] px-4 py-2.5 text-sm text-[#14532D]">
           <span>{toast}</span>
           <button type="button" onClick={() => setToast(null)} className="text-xs font-medium underline">
             Dismiss
@@ -328,12 +328,12 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
       )}
 
       {sellerFilter && (
-        <div className="flex items-center justify-between rounded-lg border border-[#E0E6E1] bg-white px-4 py-2.5 text-sm">
+        <div className="flex items-center justify-between rounded-lg border border-[#E0E5DC] bg-white px-4 py-2.5 text-sm">
           <span>Filtering listings from one farmer storefront.</span>
           <button
             type="button"
             onClick={() => setSellerFilter(null)}
-            className="font-medium text-[#1B4D3E] hover:underline"
+            className="font-medium text-[#14532D] hover:underline"
           >
             Show all farmers
           </button>
@@ -341,21 +341,21 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
       )}
 
       {/* Search & Filters */}
-      <div className="grid gap-3 rounded-xl border border-[#E0E6E1] bg-white p-4 md:grid-cols-12">
+      <div className="grid gap-3 rounded-xl border border-[#E0E5DC] bg-white p-4 md:grid-cols-12">
         <div className="relative md:col-span-4">
-          <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#526056]" />
+          <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#4E5D53]" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search products, crops, or farms..."
-            className="w-full rounded-lg border border-[#E0E6E1] py-2 pr-3 pl-9 text-sm"
+            className="w-full rounded-lg border border-[#E0E5DC] py-2 pr-3 pl-9 text-sm"
           />
         </div>
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value as ProductCategory | 'all')}
-          className="rounded-lg border border-[#E0E6E1] px-3 py-2 text-sm md:col-span-3"
+          className="rounded-lg border border-[#E0E5DC] px-3 py-2 text-sm md:col-span-3"
         >
           <option value="all">All 11 categories</option>
           {PRODUCT_CATEGORIES.map((c) => (
@@ -365,7 +365,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
         <select
           value={municipalityFilter}
           onChange={(e) => setMunicipalityFilter(e.target.value)}
-          className="rounded-lg border border-[#E0E6E1] px-3 py-2 text-sm md:col-span-2"
+          className="rounded-lg border border-[#E0E5DC] px-3 py-2 text-sm md:col-span-2"
         >
           <option value="all">All locations</option>
           {MARINDUQUE_MUNICIPALITIES.map((m) => (
@@ -375,7 +375,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
         <select
           value={harvestFilter}
           onChange={(e) => setHarvestFilter(e.target.value as HarvestStatus | 'all')}
-          className="rounded-lg border border-[#E0E6E1] px-3 py-2 text-sm md:col-span-2"
+          className="rounded-lg border border-[#E0E5DC] px-3 py-2 text-sm md:col-span-2"
         >
           <option value="all">All availability</option>
           <option value="available_now">Available now</option>
@@ -385,7 +385,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-          className="rounded-lg border border-[#E0E6E1] px-3 py-2 text-sm md:col-span-1"
+          className="rounded-lg border border-[#E0E5DC] px-3 py-2 text-sm md:col-span-1"
         >
           <option value="newest">Newest</option>
           <option value="price_asc">Low ₱</option>
@@ -400,7 +400,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
           type="button"
           onClick={() => setCategory('all')}
           className={`rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
-            category === 'all' ? 'bg-[#1B4D3E] text-white' : 'bg-[#F2F5F2] text-[#526056] hover:text-[#142119]'
+            category === 'all' ? 'bg-[#14532D] text-white' : 'bg-[#F3F4EE] text-[#4E5D53] hover:text-[#142119]'
           }`}
         >
           All
@@ -411,7 +411,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
             type="button"
             onClick={() => setCategory(c.id)}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
-              category === c.id ? 'bg-[#1B4D3E] text-white' : 'bg-[#F2F5F2] text-[#526056] hover:text-[#142119]'
+              category === c.id ? 'bg-[#14532D] text-white' : 'bg-[#F3F4EE] text-[#4E5D53] hover:text-[#142119]'
             }`}
           >
             {c.shortLabel}
@@ -440,7 +440,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
             return (
               <div
                 key={item.id}
-                className="flex flex-col overflow-hidden rounded-xl border border-[#E0E6E1] bg-white transition-colors hover:border-[#1B4D3E]/40"
+                className="flex flex-col overflow-hidden rounded-xl border border-[#E0E5DC] bg-white transition-colors hover:border-[#14532D]/40"
               >
                 <button
                   type="button"
@@ -458,7 +458,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                     aspectClass="aspect-[4/3]"
                   />
                   <div className="p-4">
-                    <p className="text-xs text-[#526056]">
+                    <p className="text-xs text-[#4E5D53]">
                       {catMeta?.shortLabel}
                       {item.featured ? ' · Featured' : ''}
                       {item.isGroupListing ? ' · Group harvest' : ''}
@@ -466,22 +466,22 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                     <h3 className="mt-1 truncate text-base font-semibold text-[#142119]">
                       {item.title}
                     </h3>
-                    <p className="mt-1 flex items-center gap-1 text-xs text-[#526056]">
+                    <p className="mt-1 flex items-center gap-1 text-xs text-[#4E5D53]">
                       <MapPin className="h-3.5 w-3.5" />
                       {item.municipality || 'Marinduque'} · {item.farmName || item.sellerName || 'Local Farm'}
                     </p>
-                    <p className="mt-2 text-xs text-[#1B4D3E]">
+                    <p className="mt-2 text-xs text-[#14532D]">
                       {HARVEST_STATUS_LABEL[item.harvestStatus]}
                     </p>
                   </div>
                 </button>
-                <div className="mt-auto flex items-center justify-between border-t border-[#E0E6E1] px-4 py-3">
+                <div className="mt-auto flex items-center justify-between border-t border-[#E0E5DC] px-4 py-3">
                   <div>
                     <p className="font-mono text-base font-semibold text-[#142119] tabular-nums">
                       {formatPHP(item.price)}
-                      <span className="text-xs font-normal text-[#526056]"> / {item.unit}</span>
+                      <span className="text-xs font-normal text-[#4E5D53]"> / {item.unit}</span>
                     </p>
-                    <p className="text-[11px] text-[#526056] tabular-nums">
+                    <p className="text-[11px] text-[#4E5D53] tabular-nums">
                       {item.availableQty} {item.unit} left · Min {item.minOrderQty}
                     </p>
                   </div>
@@ -489,7 +489,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                     <button
                       type="button"
                       onClick={() => openEditForm(item)}
-                      className="rounded-lg border border-[#E0E6E1] px-3 py-1.5 text-xs font-medium text-[#142119] hover:bg-[#F2F5F2]"
+                      className="rounded-lg border border-[#E0E5DC] px-3 py-1.5 text-xs font-medium text-[#142119] hover:bg-[#F3F4EE]"
                     >
                       Edit
                     </button>
@@ -498,7 +498,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                       type="button"
                       disabled={item.availableQty < item.minOrderQty}
                       onClick={() => handleAddToCart(item, item.minOrderQty)}
-                      className="rounded-lg bg-[#1B4D3E] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#13382D] disabled:opacity-50"
+                      className="rounded-lg bg-[#14532D] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#0F3F22] disabled:opacity-50"
                     >
                       {item.availableQty < item.minOrderQty ? 'Sold out' : 'Add'}
                     </button>
@@ -525,7 +525,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 category={selectedProduct.category}
                 alt={selectedProduct.title}
                 aspectClass="aspect-[4/3]"
-                className="rounded-xl border border-[#E0E6E1]"
+                className="rounded-xl border border-[#E0E5DC]"
               />
               {selectedProduct.imageIds && selectedProduct.imageIds.length > 1 && (
                 <div className="flex gap-2 overflow-x-auto">
@@ -535,7 +535,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                       type="button"
                       onClick={() => setActiveImageIdx(i)}
                       className={`h-14 w-16 shrink-0 overflow-hidden rounded-lg border ${
-                        i === activeImageIdx ? 'border-[#1B4D3E]' : 'border-[#E0E6E1]'
+                        i === activeImageIdx ? 'border-[#14532D]' : 'border-[#E0E5DC]'
                       }`}
                     >
                       <ResilientImage mediaId={id} alt={`Thumbnail ${i + 1}`} aspectClass="h-full w-full" />
@@ -546,26 +546,26 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
             </div>
             <div className="flex flex-col justify-between space-y-4 md:col-span-6">
               <div>
-                <p className="text-xs font-medium text-[#1B4D3E]">
+                <p className="text-xs font-medium text-[#14532D]">
                   {HARVEST_STATUS_LABEL[selectedProduct.harvestStatus]}
                 </p>
                 <p className="mt-2 font-mono text-2xl font-semibold text-[#142119] tabular-nums">
                   {formatPHP(selectedProduct.price)}{' '}
-                  <span className="text-sm font-normal text-[#526056]">/ {selectedProduct.unit}</span>
+                  <span className="text-sm font-normal text-[#4E5D53]">/ {selectedProduct.unit}</span>
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#526056]">
+                <p className="mt-3 text-sm leading-relaxed text-[#4E5D53]">
                   {selectedProduct.description || 'Fresh agricultural produce directly from the grower.'}
                 </p>
-                <dl className="mt-4 space-y-1.5 border-t border-[#E0E6E1] pt-3 text-xs">
+                <dl className="mt-4 space-y-1.5 border-t border-[#E0E5DC] pt-3 text-xs">
                   <div className="flex justify-between">
-                    <dt className="text-[#526056]">Grower / Storefront</dt>
+                    <dt className="text-[#4E5D53]">Grower / Storefront</dt>
                     <dd className="font-medium text-[#142119]">
                       {selectedProduct.farmName || selectedProduct.sellerName}
                       {selectedProduct.sellerVerified ? ' (Verified)' : ''}
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-[#526056]">Location</dt>
+                    <dt className="text-[#4E5D53]">Location</dt>
                     <dd className="text-[#142119]">
                       {[selectedProduct.barangay, selectedProduct.municipality, selectedProduct.province]
                         .filter(Boolean)
@@ -573,20 +573,20 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-[#526056]">Stock & Min order</dt>
+                    <dt className="text-[#4E5D53]">Stock & Min order</dt>
                     <dd className="font-mono text-[#142119] tabular-nums">
                       {selectedProduct.availableQty} {selectedProduct.unit} · Min {selectedProduct.minOrderQty}
                     </dd>
                   </div>
                   {selectedProduct.harvestDate && (
                     <div className="flex justify-between">
-                      <dt className="text-[#526056]">Expected / Harvest date</dt>
+                      <dt className="text-[#4E5D53]">Expected / Harvest date</dt>
                       <dd className="text-[#142119]">{formatDate(selectedProduct.harvestDate)}</dd>
                     </div>
                   )}
                   {selectedProduct.condition && (
                     <div className="flex justify-between">
-                      <dt className="text-[#526056]">Condition</dt>
+                      <dt className="text-[#4E5D53]">Condition</dt>
                       <dd className="text-[#142119]">{selectedProduct.condition}</dd>
                     </div>
                   )}
@@ -594,7 +594,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
               </div>
 
               {selectedProduct.sellerId === firebaseUser?.uid || isAdmin ? (
-                <div className="flex items-center gap-3 border-t border-[#E0E6E1] pt-4">
+                <div className="flex items-center gap-3 border-t border-[#E0E5DC] pt-4">
                   <button
                     type="button"
                     onClick={() => {
@@ -602,7 +602,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                       setSelectedProduct(null);
                       openEditForm(p);
                     }}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#E0E6E1] px-4 py-2.5 text-sm font-medium text-[#142119] hover:bg-[#F2F5F2]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#E0E5DC] px-4 py-2.5 text-sm font-medium text-[#142119] hover:bg-[#F3F4EE]"
                   >
                     <Pencil className="h-4 w-4" />
                     Edit
@@ -617,7 +617,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                   </button>
                 </div>
               ) : (
-                <div className="space-y-3 border-t border-[#E0E6E1] pt-4">
+                <div className="space-y-3 border-t border-[#E0E5DC] pt-4">
                   <div className="flex items-center justify-between gap-4">
                     <label className="text-xs font-medium text-[#142119]">
                       Quantity ({selectedProduct.unit})
@@ -628,14 +628,14 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                       max={selectedProduct.availableQty}
                       value={orderQty}
                       onChange={(e) => setOrderQty(Number(e.target.value))}
-                      className="w-28 rounded-lg border border-[#E0E6E1] px-3 py-1.5 text-sm font-mono tabular-nums"
+                      className="w-28 rounded-lg border border-[#E0E5DC] px-3 py-1.5 text-sm font-mono tabular-nums"
                     />
                   </div>
                   <button
                     type="button"
                     disabled={selectedProduct.availableQty < selectedProduct.minOrderQty}
                     onClick={() => handleAddToCart(selectedProduct, orderQty)}
-                    className="w-full rounded-lg bg-[#1B4D3E] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#13382D] disabled:opacity-50"
+                    className="w-full rounded-lg bg-[#14532D] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0F3F22] disabled:opacity-50"
                   >
                     Add to Cart · {formatPHP(selectedProduct.price * Math.max(selectedProduct.minOrderQty, orderQty || 1))}
                   </button>
@@ -663,7 +663,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 value={fTitle}
                 onChange={(e) => setFTitle(e.target.value)}
                 placeholder="e.g. Fresh Mature Coconuts (Husked)"
-                className="mt-1 w-full rounded-lg border border-[#E0E6E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#E0E5DC] px-3 py-2 text-sm"
               />
             </label>
             <label className="block">
@@ -671,7 +671,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
               <select
                 value={fCat}
                 onChange={(e) => setFCat(e.target.value as ProductCategory)}
-                className="mt-1 w-full rounded-lg border border-[#E0E6E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#E0E5DC] px-3 py-2 text-sm"
               >
                 {PRODUCT_CATEGORIES.map((c) => (
                   <option key={c.id} value={c.id}>{c.label}</option>
@@ -683,7 +683,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
               <select
                 value={fHarvest}
                 onChange={(e) => setFHarvest(e.target.value as HarvestStatus)}
-                className="mt-1 w-full rounded-lg border border-[#E0E6E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#E0E5DC] px-3 py-2 text-sm"
               >
                 <option value="available_now">Available now (Confirmed stock)</option>
                 <option value="ready_to_harvest">Ready to harvest (Estimated)</option>
@@ -699,7 +699,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 min="1"
                 value={fPrice}
                 onChange={(e) => setFPrice(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#E0E6E1] px-3 py-2 text-sm tabular-nums"
+                className="mt-1 w-full rounded-lg border border-[#E0E5DC] px-3 py-2 text-sm tabular-nums"
               />
             </label>
             <label className="block">
@@ -707,7 +707,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
               <select
                 value={fUnit}
                 onChange={(e) => setFUnit(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#E0E6E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#E0E5DC] px-3 py-2 text-sm"
               >
                 {PRODUCT_UNITS.map((u) => (
                   <option key={u} value={u}>{u}</option>
@@ -722,7 +722,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 min="0"
                 value={fQty}
                 onChange={(e) => setFQty(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#E0E6E1] px-3 py-2 text-sm tabular-nums"
+                className="mt-1 w-full rounded-lg border border-[#E0E5DC] px-3 py-2 text-sm tabular-nums"
               />
             </label>
             <label className="block">
@@ -733,7 +733,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 min="1"
                 value={fMin}
                 onChange={(e) => setFMin(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#E0E6E1] px-3 py-2 text-sm tabular-nums"
+                className="mt-1 w-full rounded-lg border border-[#E0E5DC] px-3 py-2 text-sm tabular-nums"
               />
             </label>
             <label className="block">
@@ -741,7 +741,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
               <select
                 value={fMuni}
                 onChange={(e) => setFMuni(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#E0E6E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#E0E5DC] px-3 py-2 text-sm"
               >
                 {MARINDUQUE_MUNICIPALITIES.map((m) => (
                   <option key={m} value={m}>{m}</option>
@@ -754,7 +754,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 type="text"
                 value={fBrgy}
                 onChange={(e) => setFBrgy(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#E0E6E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#E0E5DC] px-3 py-2 text-sm"
               />
             </label>
             <label className="block">
@@ -763,7 +763,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 type="date"
                 value={fHarvestDate}
                 onChange={(e) => setFHarvestDate(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#E0E6E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#E0E5DC] px-3 py-2 text-sm"
               />
             </label>
             <label className="block">
@@ -772,7 +772,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 type="text"
                 value={fCondition}
                 onChange={(e) => setFCondition(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#E0E6E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#E0E5DC] px-3 py-2 text-sm"
               />
             </label>
           </div>
@@ -784,26 +784,26 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
               value={fDesc}
               onChange={(e) => setFDesc(e.target.value)}
               placeholder="Include variety, grading, packaging, or pickup schedule..."
-              className="mt-1 w-full rounded-lg border border-[#E0E6E1] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#E0E5DC] px-3 py-2 text-sm"
             />
           </label>
 
           <div className="flex flex-wrap items-center gap-4">
-            <label className="flex items-center gap-2 text-xs text-[#526056]">
+            <label className="flex items-center gap-2 text-xs text-[#4E5D53]">
               <input
                 type="checkbox"
                 checked={fIsGroup}
                 onChange={(e) => setFIsGroup(e.target.checked)}
-                className="h-4 w-4 accent-[#1B4D3E]"
+                className="h-4 w-4 accent-[#14532D]"
               />
               Group cooperative listing
             </label>
-            <label className="text-xs text-[#526056]">
+            <label className="text-xs text-[#4E5D53]">
               Status:{' '}
               <select
                 value={fStatus}
                 onChange={(e) => setFStatus(e.target.value as typeof fStatus)}
-                className="ml-1 rounded border border-[#E0E6E1] px-2 py-1 text-xs"
+                className="ml-1 rounded border border-[#E0E5DC] px-2 py-1 text-xs"
               >
                 <option value="active">Active</option>
                 <option value="paused">Paused</option>
@@ -813,11 +813,11 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
           </div>
 
           {/* Multi-photo upload */}
-          <div className="rounded-xl border border-[#E0E6E1] bg-[#FAFBF9] p-4">
+          <div className="rounded-xl border border-[#E0E5DC] bg-[#FAFAF5] p-4">
             <div className="flex items-center justify-between gap-3">
               <span className="text-xs font-medium text-[#142119]">Product photos ({fImages.length}/6)</span>
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E0E6E1] bg-white px-3 py-1.5 text-xs font-medium text-[#142119] hover:bg-[#F2F5F2]">
-                <Upload className="h-3.5 w-3.5 text-[#1B4D3E]" />
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E0E5DC] bg-white px-3 py-1.5 text-xs font-medium text-[#142119] hover:bg-[#F3F4EE]">
+                <Upload className="h-3.5 w-3.5 text-[#14532D]" />
                 {uploading ? 'Uploading...' : 'Upload photos'}
                 <input
                   type="file"
@@ -831,7 +831,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
             {fImages.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {fImages.map((id) => (
-                  <div key={id} className="relative h-16 w-20 overflow-hidden rounded-lg border border-[#E0E6E1]">
+                  <div key={id} className="relative h-16 w-20 overflow-hidden rounded-lg border border-[#E0E5DC]">
                     <ResilientImage mediaId={id} alt="Uploaded preview" aspectClass="h-full w-full" />
                     <button
                       type="button"
@@ -848,18 +848,18 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
 
           {formError && <p className="text-xs font-medium text-[#9B2C2C]">{formError}</p>}
 
-          <div className="flex justify-end gap-3 border-t border-[#E0E6E1] pt-4">
+          <div className="flex justify-end gap-3 border-t border-[#E0E5DC] pt-4">
             <button
               type="button"
               onClick={() => setFormOpen(false)}
-              className="rounded-lg border border-[#E0E6E1] px-4 py-2 text-sm font-medium text-[#526056]"
+              className="rounded-lg border border-[#E0E5DC] px-4 py-2 text-sm font-medium text-[#4E5D53]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving || uploading}
-              className="rounded-lg bg-[#1B4D3E] px-5 py-2 text-sm font-medium text-white hover:bg-[#13382D] disabled:opacity-60"
+              className="rounded-lg bg-[#14532D] px-5 py-2 text-sm font-medium text-white hover:bg-[#0F3F22] disabled:opacity-60"
             >
               {saving ? 'Saving...' : editing ? 'Save Changes' : 'Publish Listing'}
             </button>

@@ -10,15 +10,18 @@ import {
   serverTimestamp,
   setDoc,
   updateDoc,
+  where,
 } from 'firebase/firestore';
 import { useAuth } from '../context/AuthContext';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import {
+  COMMUNITY_POST_KINDS,
   formatDate,
   formatPHP,
   ORDER_STATUS_LABEL,
   ORDER_STATUS_TONE,
   PAYMENT_STATUS_META,
+  PUBLIC_USER_ROLES,
   VERIFICATION_STATUS_META,
 } from '../lib/constants';
 import type {
@@ -66,10 +69,10 @@ export const AdminView: React.FC<{
     if (!isAdmin) return;
     try {
       const [prSnap, vSnap, oSnap, cpSnap, srSnap] = await Promise.all([
-        getDocs(query(collection(db, 'publicProfiles'), limit(100))),
+        getDocs(query(collection(db, 'publicProfiles'), where('role', 'in', [...PUBLIC_USER_ROLES]), limit(100))),
         getDocs(query(collection(db, 'farmerVerifications'), limit(100))).catch(() => null),
         getDocs(query(collection(db, 'orders'), limit(100))),
-        getDocs(query(collection(db, 'communityPosts'), limit(100))),
+        getDocs(query(collection(db, 'communityPosts'), where('kind', 'in', [...COMMUNITY_POST_KINDS]), limit(100))),
         getDocs(query(collection(db, 'subscriptionRequests'), limit(50))),
       ]);
       setProfiles(prSnap.docs.map((d) => d.data() as PublicProfile));

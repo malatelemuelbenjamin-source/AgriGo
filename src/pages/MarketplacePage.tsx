@@ -15,10 +15,11 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { db } from '../lib/firebase';
 import {
-  HERO_IMAGE,
+  LANDSCAPE_IMAGE,
   MARINDUQUE_MUNICIPALITIES,
   normalizeVerificationStatus,
   PRODUCT_CATEGORIES,
+  PUBLIC_USER_ROLES,
 } from '../lib/constants';
 import type { HarvestStatus, Product, ProductCategory, PublicProfile } from '../lib/types';
 import { CategoryCard, ProductCard } from '../components/shared/Cards';
@@ -70,7 +71,7 @@ export const MarketplacePage: React.FC<{
             limit(120)
           )
         ),
-        getDocs(query(collection(db, 'publicProfiles'), limit(120))).catch(() => null),
+        getDocs(query(collection(db, 'publicProfiles'), where('role', 'in', [...PUBLIC_USER_ROLES]), limit(120))).catch(() => null),
       ]);
 
       setProducts(
@@ -260,9 +261,9 @@ export const MarketplacePage: React.FC<{
       {/* A. Marketplace Hero Banner */}
       <section className="relative overflow-hidden border-b border-[#E0E5DC] bg-[#14532D]">
         <img
-          src={HERO_IMAGE}
+          src={LANDSCAPE_IMAGE}
           alt="Fresh harvests and farms in Marinduque, Philippines"
-          className="absolute inset-0 h-full w-full object-cover opacity-25"
+          className="absolute inset-0 h-full w-full object-cover opacity-30"
         />
         <div className="relative mx-auto max-w-[1200px] px-5 py-16 sm:px-6 md:py-20">
           <div className="max-w-2xl">
@@ -584,7 +585,7 @@ export const MarketplacePage: React.FC<{
           {error && <ErrorState message={error} onRetry={loadMarketplace} />}
 
           {loading ? (
-            <LoadingState label="Loading published marketplace listings..." />
+            <LoadingState cards={6} />
           ) : paginated.length === 0 ? (
             <div className="rounded-2xl border border-[#E0E5DC] bg-white px-6 py-14 text-center">
               <Sprout className="mx-auto h-10 w-10 text-[#14532D] opacity-70" />

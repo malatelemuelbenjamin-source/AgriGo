@@ -1,17 +1,22 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  /* Phase 1 Brand Design System */
+
+  /* Official AgriGo Brand Palette */
   --color-forest: #14532D;
   --color-forest-dark: #0F3F22;
+  --color-forest-soft: #ECFDF3;
   --color-leaf: #22C55E;
   --color-harvest: #EAB308;
   --color-harvest-ink: #422006;
   --color-warm-white: #FAFAF5;
   --color-earth: #795548;
+
+  /* Semantic Design Tokens */
   --color-canopy: #14532D;
   --color-canopy-dark: #0F3F22;
   --color-canopy-light: #ECFDF3;
@@ -20,19 +25,66 @@
   --color-surface-muted: #F3F4EE;
   --color-ink: #142119;
   --color-ink-muted: #4E5D53;
+  --color-ink-subtle: #68756C;
   --color-hairline: #E0E5DC;
+  --color-hairline-strong: #C9D2C4;
+
+  /* Semantic Status Tokens */
+  --color-success: #15803D;
+  --color-success-bg: #ECFDF3;
+  --color-warning: #A16207;
+  --color-warning-bg: #FEFCE8;
+  --color-danger: #9B2C2C;
+  --color-danger-bg: #FFF5F5;
+  --color-info: #1E40AF;
+  --color-info-bg: #EFF6FF;
+}
+
+/* Light-first tokens with dark theme compatibility prepared */
+:root {
+  --agrigo-bg: #FAFAF5;
+  --agrigo-surface: #FFFFFF;
+  --agrigo-surface-alt: #F3F4EE;
+  --agrigo-ink: #142119;
+  --agrigo-ink-muted: #4E5D53;
+  --agrigo-border: #E0E5DC;
+  --agrigo-accent: #14532D;
+  --agrigo-accent-hover: #0F3F22;
+  color-scheme: light;
+}
+
+.dark {
+  --agrigo-bg: #0D1510;
+  --agrigo-surface: #142119;
+  --agrigo-surface-alt: #1A2B20;
+  --agrigo-ink: #F3F6F4;
+  --agrigo-ink-muted: #A9B8AE;
+  --agrigo-border: #24382B;
+  --agrigo-accent: #22C55E;
+  --agrigo-accent-hover: #16A34A;
+  color-scheme: dark;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #FAFAF5;
-    color: #142119;
+    background-color: var(--agrigo-bg);
+    color: var(--agrigo-ink);
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: hidden;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
+  }
+
+  h1, h2 {
+    text-wrap: balance;
   }
 
   .tabular-nums {
@@ -43,6 +95,64 @@
     outline: 2px solid #14532D;
     outline-offset: 2px;
   }
+}
+
+/* Compositor-only subtle animations (respecting reduced-motion) */
+@keyframes agrigoFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes agrigoShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.agrigo-enter {
+  animation: agrigoFadeUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.agrigo-skeleton {
+  background: linear-gradient(90deg, #EFEFE8 25%, #F8F8F2 50%, #EFEFE8 75%);
+  background-size: 200% 100%;
+  animation: agrigoShimmer 1.4s ease-in-out infinite;
+}
+
+/* Clean consistent form controls */
+.agrigo-input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #D6DDD2;
+  background-color: #FFFFFF;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #142119;
+  transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.agrigo-input::placeholder {
+  color: #7A887E;
+}
+
+.agrigo-input:hover {
+  border-color: #B4C1B0;
+}
+
+.agrigo-input:focus {
+  border-color: #14532D;
+  box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.12);
+  outline: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -218,24 +218,25 @@ export const CommunityPortalPage: React.FC<{ onNavigate: (path: string) => void 
   };
 
   return (
-    <div className="mx-auto max-w-[1200px] space-y-6 px-5 py-8 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E0E5DC] pb-5">
+    <div className="mx-auto max-w-[1200px] space-y-6 px-5 py-10 sm:px-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E0E5DC] pb-6">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-[#142119]">
+          <p className="text-xs font-medium text-[#795548]">AgriGo Ecosystem</p>
+          <h1 className="mt-1.5 font-display text-3xl font-semibold tracking-tight text-[#142119] sm:text-4xl">
             Farmer Community, Events &amp; Groups
           </h1>
-          <p className="mt-1 text-sm text-[#4E5D53]">
+          <p className="mt-1.5 text-sm text-[#4E5D53]">
             Peer Q&amp;A, local agricultural events, farmer groups, and verified advisories across Marinduque and beyond.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => setGuidelinesOpen(true)} className="rounded-lg border border-[#E0E5DC] bg-white px-3 py-2 text-xs font-medium text-[#4E5D53] hover:bg-[#F3F4EE]">
+          <button type="button" onClick={() => setGuidelinesOpen(true)} className="rounded-lg border border-[#E0E5DC] bg-white px-3.5 py-2 text-xs font-medium text-[#4E5D53] hover:bg-[#F3F4EE]">
             Guidelines
           </button>
-          <button type="button" onClick={() => onNavigate('/organizations')} className="rounded-lg border border-[#14532D]/30 bg-white px-3 py-2 text-xs font-medium text-[#14532D] hover:bg-[#ECFDF3]">
+          <button type="button" onClick={() => onNavigate('/organizations')} className="rounded-lg border border-[#E0E5DC] bg-white px-3.5 py-2 text-xs font-medium text-[#14532D] hover:bg-[#ECFDF3]">
             Coops &amp; Orgs
           </button>
-          <button type="button" onClick={() => onNavigate('/government')} className="rounded-lg border border-[#14532D]/30 bg-white px-3 py-2 text-xs font-medium text-[#14532D] hover:bg-[#ECFDF3]">
+          <button type="button" onClick={() => onNavigate('/government')} className="rounded-lg border border-[#E0E5DC] bg-white px-3.5 py-2 text-xs font-medium text-[#14532D] hover:bg-[#ECFDF3]">
             Gov Portal
           </button>
           <button
@@ -257,7 +258,7 @@ export const CommunityPortalPage: React.FC<{ onNavigate: (path: string) => void 
       {msg && <div className="rounded-lg border border-[#14532D]/25 bg-[#ECFDF3] px-4 py-2.5 text-sm text-[#14532D]">{msg}</div>}
       {err && <div className="rounded-lg border border-[#9B2C2C]/25 bg-[#FFF5F5] px-4 py-2.5 text-sm text-[#9B2C2C]">{err}</div>}
 
-      <div className="flex flex-wrap gap-2 border-b border-[#E0E5DC] pb-3">
+      <div className="inline-flex flex-wrap gap-1 rounded-xl border border-[#E0E5DC] bg-[#F3F4EE]/80 p-1">
         {[
           { id: 'feed' as Tab, label: 'Community Feed', icon: MessageSquare },
           { id: 'events' as Tab, label: 'Agricultural Events', icon: CalendarDays },
@@ -268,8 +269,8 @@ export const CommunityPortalPage: React.FC<{ onNavigate: (path: string) => void 
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium ${
-              tab === t.id ? 'bg-[#14532D] text-white' : 'border border-[#E0E5DC] bg-white text-[#4E5D53] hover:bg-[#F3F4EE]'
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
+              tab === t.id ? 'bg-white text-[#14532D] shadow-xs' : 'text-[#4E5D53] hover:text-[#142119]'
             }`}
           >
             <t.icon className="h-3.5 w-3.5" />

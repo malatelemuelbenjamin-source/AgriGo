@@ -11,6 +11,7 @@ import {
 } from 'recharts';
 import {
   ArrowRight,
+  Bot,
   Camera,
   CheckCircle2,
   Circle,
@@ -20,6 +21,8 @@ import {
   Sprout,
   Store,
   UserCheck,
+  Users,
+  Wallet,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { db } from '../lib/firebase';
@@ -325,7 +328,7 @@ export const DashboardView: React.FC<{
       {loading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-24 animate-pulse rounded-xl bg-[#ECFDF3]" />
+            <div key={i} className="agrigo-skeleton h-28 rounded-xl border border-[#E0E5DC]" />
           ))}
         </div>
       ) : (
@@ -530,6 +533,50 @@ export const DashboardView: React.FC<{
             className="flex w-full items-center justify-between rounded-lg border border-[#E0E5DC] px-4 py-2.5 text-sm font-medium text-[#142119] hover:bg-[#FAFAF5]"
           >
             <span>Manage My Farm</span>
+            <ArrowRight className="h-4 w-4 text-[#14532D]" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('assistant')}
+            className="flex w-full items-center justify-between rounded-lg border border-[#E0E5DC] px-4 py-2.5 text-sm font-medium text-[#142119] hover:bg-[#FAFAF5]"
+          >
+            <span className="inline-flex items-center gap-2">
+              <Bot className="h-4 w-4 text-[#14532D]" />
+              AI Agricultural Assistant
+            </span>
+            <ArrowRight className="h-4 w-4 text-[#14532D]" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('farm_manager')}
+            className="flex w-full items-center justify-between rounded-lg border border-[#E0E5DC] px-4 py-2.5 text-sm font-medium text-[#142119] hover:bg-[#FAFAF5]"
+          >
+            <span className="inline-flex items-center gap-2">
+              <Sprout className="h-4 w-4 text-[#14532D]" />
+              Farm &amp; Guides
+            </span>
+            <ArrowRight className="h-4 w-4 text-[#14532D]" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('community')}
+            className="flex w-full items-center justify-between rounded-lg border border-[#E0E5DC] px-4 py-2.5 text-sm font-medium text-[#142119] hover:bg-[#FAFAF5]"
+          >
+            <span className="inline-flex items-center gap-2">
+              <Users className="h-4 w-4 text-[#14532D]" />
+              Community Hub
+            </span>
+            <ArrowRight className="h-4 w-4 text-[#14532D]" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('revenue')}
+            className="flex w-full items-center justify-between rounded-lg border border-[#E0E5DC] px-4 py-2.5 text-sm font-medium text-[#142119] hover:bg-[#FAFAF5]"
+          >
+            <span className="inline-flex items-center gap-2">
+              <Wallet className="h-4 w-4 text-[#14532D]" />
+              Pricing &amp; Fees
+            </span>
             <ArrowRight className="h-4 w-4 text-[#14532D]" />
           </button>
           <button

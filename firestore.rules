@@ -600,7 +600,7 @@ service cloud.firestore {
     // Public storefronts / profiles
     match /publicProfiles/{userId} {
       allow get: if isValidId(userId);
-      allow list: if resource.data.uid is string;
+      allow list: if resource.data.role in ['farmer', 'buyer', 'seller', 'rider', 'cooperative', 'organization'];
       allow create: if isValidId(userId)
         && isVerified()
         && isOwner(userId)

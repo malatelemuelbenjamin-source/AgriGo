@@ -199,19 +199,44 @@ const AppShell: React.FC = () => {
   const coopDetailMatch = COOP_DETAIL_PATH_RE.exec(path);
   const activeCoopId = coopDetailMatch?.[1] ?? null;
 
-  const dashNavItems: { id: AppView; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-    { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
-    { id: 'my_products', label: 'My Products', icon: Package },
-    { id: 'marketplace', label: 'Marketplace', icon: Store },
-    { id: 'farmers', label: 'Local Farmers', icon: Sprout },
-    { id: 'orders', label: 'Orders', icon: ShoppingBag },
-    { id: 'farm_manager', label: 'Farm & Guides', icon: Sprout },
-    { id: 'delivery', label: 'Delivery', icon: Truck },
-    { id: 'assistant', label: 'AI Assistant', icon: Bot },
-    { id: 'community', label: 'Community', icon: Users },
-    { id: 'revenue', label: 'Pricing & Fees', icon: Wallet },
-    { id: 'profile', label: 'Farm Profile', icon: UserCircle2 },
-    ...(isAdmin ? [{ id: 'admin' as AppView, label: 'Admin', icon: Shield }] : []),
+  const dashNavGroups: {
+    label: string;
+    items: { id: AppView; label: string; icon: React.ComponentType<{ className?: string }> }[];
+  }[] = [
+    {
+      label: 'Workspace',
+      items: [
+        { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
+        { id: 'my_products', label: 'My Products', icon: Package },
+        { id: 'farm_manager', label: 'Farm & Guides', icon: Sprout },
+        { id: 'assistant', label: 'AI Assistant', icon: Bot },
+      ],
+    },
+    {
+      label: 'Operations',
+      items: [
+        { id: 'marketplace', label: 'Marketplace', icon: Store },
+        { id: 'orders', label: 'Orders', icon: ShoppingBag },
+        { id: 'delivery', label: 'Delivery', icon: Truck },
+        { id: 'revenue', label: 'Pricing & Fees', icon: Wallet },
+      ],
+    },
+    {
+      label: 'Ecosystem',
+      items: [
+        { id: 'farmers', label: 'Local Farmers', icon: Sprout },
+        { id: 'community', label: 'Community', icon: Users },
+        { id: 'profile', label: 'Farm Profile', icon: UserCircle2 },
+      ],
+    },
+    ...(isAdmin
+      ? [
+          {
+            label: 'Administration',
+            items: [{ id: 'admin' as AppView, label: 'Admin', icon: Shield }],
+          },
+        ]
+      : []),
   ];
 
   // Protected /dashboard workspace preserving all existing modules
@@ -236,25 +261,34 @@ const AppShell: React.FC = () => {
                 AgriGo
               </button>
             </div>
-            <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-              {dashNavItems.map((item) => {
-                const active = dashTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => openDashboardView(item.id)}
-                    className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap ${
-                      active
-                        ? 'bg-[#ECFDF3] text-[#14532D]'
-                        : 'text-[#4E5D53] hover:bg-[#FAFAF5] hover:text-[#142119]'
-                    }`}
-                  >
-                    <item.icon className="h-4 w-4 shrink-0" />
-                    {item.label}
-                  </button>
-                );
-              })}
+            <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+              {dashNavGroups.map((group) => (
+                <div key={group.label}>
+                  <p className="mb-1.5 px-3 text-[10px] font-semibold tracking-wider text-[#6B7A70] uppercase">
+                    {group.label}
+                  </p>
+                  <div className="space-y-0.5">
+                    {group.items.map((item) => {
+                      const active = dashTab === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => openDashboardView(item.id)}
+                          className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors whitespace-nowrap ${
+                            active
+                              ? 'bg-[#ECFDF3] font-semibold text-[#14532D]'
+                              : 'font-medium text-[#4E5D53] hover:bg-[#FAFAF5] hover:text-[#142119]'
+                          }`}
+                        >
+                          <item.icon className={`h-4 w-4 shrink-0 ${active ? 'text-[#14532D]' : 'text-[#6B7A70]'}`} />
+                          {item.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </nav>
             <div className="space-y-3 border-t border-[#E0E5DC] p-4">
               <PWAInstallButton compact />
@@ -326,7 +360,7 @@ const AppShell: React.FC = () => {
               </div>
             </header>
 
-            <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 py-6 pb-24 sm:px-6 md:py-8 lg:pb-10">
+            <main key={dashTab} className="agrigo-enter mx-auto w-full max-w-[1200px] flex-1 px-4 py-6 pb-24 sm:px-6 md:py-8 lg:pb-10">
               {dashTab === 'dashboard' && (
                 <DashboardView
                   onNavigate={openDashboardView}
@@ -440,22 +474,33 @@ const AppShell: React.FC = () => {
                     <X className="h-5 w-5 text-[#4E5D53]" />
                   </button>
                 </div>
-                <div className="flex-1 space-y-1 overflow-y-auto">
-                  {dashNavItems.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => {
-                        openDashboardView(item.id);
-                        setDashMenuOpen(false);
-                      }}
-                      className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium ${
-                        dashTab === item.id ? 'bg-[#ECFDF3] text-[#14532D]' : 'text-[#4E5D53]'
-                      }`}
-                    >
-                      <item.icon className="h-4 w-4" />
-                      {item.label}
-                    </button>
+                <div className="flex-1 space-y-5 overflow-y-auto">
+                  {dashNavGroups.map((group) => (
+                    <div key={group.label}>
+                      <p className="mb-1.5 px-3 text-[10px] font-semibold tracking-wider text-[#6B7A70] uppercase">
+                        {group.label}
+                      </p>
+                      <div className="space-y-0.5">
+                        {group.items.map((item) => (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => {
+                              openDashboardView(item.id);
+                              setDashMenuOpen(false);
+                            }}
+                            className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm ${
+                              dashTab === item.id
+                                ? 'bg-[#ECFDF3] font-semibold text-[#14532D]'
+                                : 'font-medium text-[#4E5D53]'
+                            }`}
+                          >
+                            <item.icon className="h-4 w-4" />
+                            {item.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -514,7 +559,7 @@ const AppShell: React.FC = () => {
         </div>
       )}
 
-      <main className="flex-1">
+      <main key={path} className="agrigo-enter flex-1">
         {path === '/' && <HomePage onNavigate={navigate} />}
         {path === '/login' && <LoginPage onNavigate={navigate} />}
         {path === '/register' && <RegisterPage onNavigate={navigate} />}
