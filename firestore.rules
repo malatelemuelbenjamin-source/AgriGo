@@ -26,6 +26,46 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.email_verified == true;
     }
 
+    // Allows email-verified users and non-anonymous Google sign-in accounts whose token omits email_verified.
+    // Never use this for admin elevation (isAdmin() strictly requires isVerified()).
+    function isTrustedMember() {
+      return isVerified() || (
+        isSignedIn() &&
+        request.auth.token.get('firebase', {}).get('sign_in_provider', '') == 'google.com'
+      );
+    }
+
+    // Matches the Firebase token email strictly whenever present.
+    // Falls back only for Google accounts whose top-level token.email is absent/null (e.g. linked provider-only email),
+    // still requiring firebase.identities.email match when identities.email exists.
+    // Never used for admin checks (isAdmin() strictly requires isVerified() && token.email).
+    function isValidOwnEmail(email) {
+      return email is string
+        && email.size() >= 3
+        && email.size() <= 200
+        && (
+          (
+            'email' in request.auth.token
+            && request.auth.token.email != null
+            && email == request.auth.token.email
+          )
+          || (
+            (!('email' in request.auth.token) || request.auth.token.email == null)
+            && isTrustedMember()
+            && (
+              (
+                'email' in request.auth.token.get('firebase', {}).get('identities', {})
+                && email in request.auth.token.firebase.identities.email
+              )
+              || (
+                !('email' in request.auth.token.get('firebase', {}).get('identities', {}))
+                && email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+              )
+            )
+          )
+        );
+    }
+
     function isOwner(uid) {
       return isSignedIn() && request.auth.uid == uid;
     }
@@ -196,7 +236,7 @@ service cloud.firestore {
     }
 
     function isAuthorizedSeller() {
-      return isVerified() && (
+      return isTrustedMember() && (
         isAdmin() || (
           exists(/databases/$(database)/documents/publicProfiles/$(request.auth.uid)) &&
           get(/databases/$(database)/documents/publicProfiles/$(request.auth.uid)).data.role in ['farmer', 'seller', 'cooperative', 'organization']
@@ -556,16 +596,16 @@ service cloud.firestore {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
       allow list: if isAdmin();
       allow create: if isValidId(userId)
-        && isVerified()
+        && isTrustedMember()
         && isOwner(userId)
         && isValidUserPrivate(incoming())
         && incoming().uid == request.auth.uid
-        && incoming().email == request.auth.token.email
+        && isValidOwnEmail(incoming().email)
         && (!('accountStatus' in incoming()) || incoming().accountStatus == 'active')
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isValidId(userId)
-        && isVerified()
+        && isTrustedMember()
         && isValidUserPrivate(incoming())
         && incoming().uid == existing().uid
         && incoming().createdAt == existing().createdAt
@@ -602,7 +642,7 @@ service cloud.firestore {
       allow get: if isValidId(userId);
       allow list: if resource.data.role in ['farmer', 'buyer', 'seller', 'rider', 'cooperative', 'organization'];
       allow create: if isValidId(userId)
-        && isVerified()
+        && isTrustedMember()
         && isOwner(userId)
         && isValidPublicProfile(incoming())
         && incoming().uid == request.auth.uid
@@ -612,7 +652,7 @@ service cloud.firestore {
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isValidId(userId)
-        && isVerified()
+        && isTrustedMember()
         && isValidPublicProfile(incoming())
         && incoming().uid == existing().uid
         && incoming().createdAt == existing().createdAt
@@ -647,19 +687,19 @@ service cloud.firestore {
       allow get: if isValidId(farmId);
       allow list: if resource.data.ownerId is string;
       allow create: if isValidId(farmId)
-        && isVerified()
+        && isTrustedMember()
         && isValidFarm(incoming())
         && incoming().ownerId == request.auth.uid
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isValidId(farmId)
-        && isVerified()
+        && isTrustedMember()
         && isValidFarm(incoming())
         && incoming().ownerId == existing().ownerId
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && (existing().ownerId == request.auth.uid || isAdmin());
-      allow delete: if isValidId(farmId) && isVerified() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow delete: if isValidId(farmId) && isTrustedMember() && (existing().ownerId == request.auth.uid || isAdmin());
     }
 
     // Farmer verification applications (strict owner/admin read, admin-only review decisions)
@@ -667,7 +707,7 @@ service cloud.firestore {
       allow get: if isValidId(applicationId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
       allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
       allow create: if isValidId(applicationId)
-        && isVerified()
+        && isTrustedMember()
         && isValidFarmerVerification(incoming())
         && incoming().userId == request.auth.uid
         && applicationId == 'ver_' + request.auth.uid
@@ -678,7 +718,7 @@ service cloud.firestore {
         && incoming().submittedAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isValidId(applicationId)
-        && isVerified()
+        && isTrustedMember()
         && isValidFarmerVerification(incoming())
         && incoming().userId == existing().userId
         && incoming().updatedAt == request.time
@@ -703,12 +743,12 @@ service cloud.firestore {
       allow get: if isValidId(mediaId);
       allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
       allow create: if isValidId(mediaId)
-        && isVerified()
+        && isTrustedMember()
         && isValidMedia(incoming())
         && incoming().ownerId == request.auth.uid
         && incoming().createdAt == request.time;
       allow update: if false;
-      allow delete: if isValidId(mediaId) && isVerified() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow delete: if isValidId(mediaId) && isTrustedMember() && (existing().ownerId == request.auth.uid || isAdmin());
     }
 
     // Agricultural marketplace products (draft/paused/archived hidden from public; strict owner edits)
@@ -732,7 +772,7 @@ service cloud.firestore {
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isValidId(productId)
-        && isVerified()
+        && isTrustedMember()
         && isValidProduct(incoming())
         && incoming().sellerId == existing().sellerId
         && incoming().createdAt == existing().createdAt
@@ -750,7 +790,7 @@ service cloud.firestore {
             ])
           )
         );
-      allow delete: if isValidId(productId) && isVerified() && (existing().sellerId == request.auth.uid || isAdmin());
+      allow delete: if isValidId(productId) && isTrustedMember() && (existing().sellerId == request.auth.uid || isAdmin());
     }
 
     // Orders (read by participants + assigned rider + admin; all writes strictly server-side via Admin SDK)
@@ -1082,7 +1122,7 @@ service cloud.firestore {
       allow get: if isValidId(userId) && isSignedIn() && (isOwner(userId) || isAdmin());
       allow list: if false;
       allow create, update: if isValidId(userId)
-        && isVerified()
+        && isTrustedMember()
         && isOwner(userId)
         && isValidFarmLearningProgress(incoming())
         && incoming().userId == request.auth.uid
@@ -1095,14 +1135,14 @@ service cloud.firestore {
       allow get: if isValidId(postId);
       allow list: if resource.data.kind in ['discussion', 'tip', 'story', 'event', 'announcement', 'group_harvest'];
       allow create: if isValidId(postId)
-        && isVerified()
+        && isTrustedMember()
         && isValidCommunityPost(incoming())
         && incoming().authorId == request.auth.uid
         && incoming().flagged == false
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isValidId(postId)
-        && isVerified()
+        && isTrustedMember()
         && isValidCommunityPost(incoming())
         && incoming().authorId == existing().authorId
         && incoming().createdAt == existing().createdAt
@@ -1116,7 +1156,7 @@ service cloud.firestore {
             && incoming().diff(existing()).affectedKeys().hasOnly(['flagged', 'flagReason', 'updatedAt'])
           )
         );
-      allow delete: if isValidId(postId) && isVerified() && (existing().authorId == request.auth.uid || isAdmin());
+      allow delete: if isValidId(postId) && isTrustedMember() && (existing().authorId == request.auth.uid || isAdmin());
     }
 
     // Cooperatives & Organizations
@@ -1124,14 +1164,14 @@ service cloud.firestore {
       allow get: if isValidId(coopId);
       allow list: if resource.data.orgType in ['cooperative', 'association', 'lgu_partner', 'ngo'];
       allow create: if isValidId(coopId)
-        && isVerified()
+        && isTrustedMember()
         && isValidCooperative(incoming())
         && incoming().ownerId == request.auth.uid
         && incoming().verificationStatus == 'unverified'
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isValidId(coopId)
-        && isVerified()
+        && isTrustedMember()
         && isValidCooperative(incoming())
         && incoming().ownerId == existing().ownerId
         && incoming().createdAt == existing().createdAt
@@ -1144,7 +1184,7 @@ service cloud.firestore {
             && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'orgType', 'municipality', 'description', 'focusCrops', 'verificationStatus', 'memberCount', 'updatedAt'])
           )
         );
-      allow delete: if isValidId(coopId) && isVerified() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow delete: if isValidId(coopId) && isTrustedMember() && (existing().ownerId == request.auth.uid || isAdmin());
 
       match /members/{memberId} {
         allow get: if isValidId(coopId) && isValidId(memberId) && isSignedIn() && (
@@ -1158,7 +1198,7 @@ service cloud.firestore {
           isAdmin()
         );
         allow create: if isValidId(coopId) && isValidId(memberId)
-          && isVerified()
+          && isTrustedMember()
           && isValidCoopMember(incoming())
           && incoming().coopId == coopId
           && incoming().userId == request.auth.uid
@@ -1167,7 +1207,7 @@ service cloud.firestore {
           && incoming().updatedAt == request.time
           && exists(/databases/$(database)/documents/cooperatives/$(coopId));
         allow update: if isValidId(coopId) && isValidId(memberId)
-          && isVerified()
+          && isTrustedMember()
           && isValidCoopMember(incoming())
           && incoming().coopId == existing().coopId
           && incoming().userId == existing().userId
@@ -1179,7 +1219,7 @@ service cloud.firestore {
               && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'role', 'updatedAt'])
             )
           );
-        allow delete: if isValidId(coopId) && isValidId(memberId) && isVerified() && (
+        allow delete: if isValidId(coopId) && isValidId(memberId) && isTrustedMember() && (
           existing().userId == request.auth.uid ||
           get(/databases/$(database)/documents/cooperatives/$(coopId)).data.ownerId == request.auth.uid ||
           isAdmin()
@@ -1192,14 +1232,14 @@ service cloud.firestore {
       allow get: if isValidId(reqId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
       allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
       allow create: if isValidId(reqId)
-        && isVerified()
+        && isTrustedMember()
         && isValidSubRequest(incoming())
         && incoming().userId == request.auth.uid
         && incoming().status == 'requested'
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isValidId(reqId)
-        && isVerified()
+        && isTrustedMember()
         && isValidSubRequest(incoming())
         && incoming().userId == existing().userId
         && incoming().createdAt == existing().createdAt
@@ -1219,18 +1259,19 @@ service cloud.firestore {
       allow get: if isValidId(notifId) && isSignedIn() && (existing().recipientId == request.auth.uid || isAdmin());
       allow list: if isSignedIn() && (resource.data.recipientId == request.auth.uid || isAdmin());
       allow create: if isValidId(notifId)
-        && isVerified()
+        && isTrustedMember()
         && isValidNotification(incoming())
+        && (isAdmin() || incoming().kind in ['system', 'community'])
         && incoming().read == false
         && incoming().createdAt == request.time;
       allow update: if isValidId(notifId)
-        && isVerified()
+        && isTrustedMember()
         && isValidNotification(incoming())
         && incoming().recipientId == existing().recipientId
         && incoming().createdAt == existing().createdAt
         && existing().recipientId == request.auth.uid
         && incoming().diff(existing()).affectedKeys().hasOnly(['read']);
-      allow delete: if isValidId(notifId) && isVerified() && (existing().recipientId == request.auth.uid || isAdmin());
+      allow delete: if isValidId(notifId) && isTrustedMember() && (existing().recipientId == request.auth.uid || isAdmin());
     }
 
     // Platform pricing & fee settings

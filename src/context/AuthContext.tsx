@@ -287,8 +287,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     expectedHarvestPeriods?: string[];
     vehicleType?: string;
   }) => {
-    if (!firebaseUser || !firebaseUser.email) {
+    if (!firebaseUser) {
       throw new Error('Please sign in first.');
+    }
+    const resolvedEmail =
+      firebaseUser.email ||
+      firebaseUser.providerData.find((p) => p.email)?.email ||
+      '';
+    if (!resolvedEmail) {
+      throw new Error(
+        'Your Google account did not share an email address. Please sign out and sign in again with Google.'
+      );
     }
     const cleanName = payload.displayName.trim().slice(0, 120) || firebaseUser.displayName || 'AgriGo Member';
     const cleanPhone = (payload.phone ?? '').trim().slice(0, 40);
@@ -313,7 +322,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const privData = {
       uid: firebaseUser.uid,
-      email: firebaseUser.email,
+      email: resolvedEmail,
       displayName: cleanName,
       role: payload.role,
       phone: cleanPhone,
@@ -375,10 +384,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       pubBase.avatarMediaId = payload.avatarMediaId;
     }
 
+    let failedPath = `users/${firebaseUser.uid}`;
     try {
       await setDoc(doc(db, 'users', firebaseUser.uid), privData);
+      failedPath = `publicProfiles/${firebaseUser.uid}`;
       await setDoc(doc(db, 'publicProfiles', firebaseUser.uid), pubBase);
       if (isFarmRole) {
+        failedPath = `farms/${farmId}`;
         await setDoc(doc(db, 'farms', farmId), {
           ownerId: firebaseUser.uid,
           farmName: cleanFarmName || `${cleanName}'s Farm`,
@@ -405,7 +417,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
       await loadUserProfiles(firebaseUser);
     } catch (error) {
-      handleFirestoreError(error, OperationType.CREATE, `users/${firebaseUser.uid}`);
+      handleFirestoreError(error, OperationType.CREATE, failedPath);
     }
   };
 

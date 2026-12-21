@@ -130,7 +130,11 @@ export const FarmerStorefrontPage: React.FC<{
       setInquiryStatus('Inquiry delivered safely to this farmer via AgriGo notifications.');
     } catch (err) {
       setInquiryError(err instanceof Error ? err.message : 'Unable to send inquiry.');
-      handleFirestoreError(err, OperationType.CREATE, 'notifications');
+      try {
+        handleFirestoreError(err, OperationType.CREATE, 'notifications');
+      } catch {
+        // Error context logged; already surfaced to user via inquiryError.
+      }
     } finally {
       setSending(false);
     }

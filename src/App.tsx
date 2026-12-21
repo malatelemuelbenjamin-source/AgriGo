@@ -41,6 +41,9 @@ import { AdminRevenuePage } from './pages/AdminRevenuePage';
 import { CommunityPortalPage } from './pages/CommunityPortalPage';
 import { OrganizationsPortalPage } from './pages/OrganizationsPortalPage';
 import { GovernmentPortalPage } from './pages/GovernmentPortalPage';
+import { MarketPricesPage } from './pages/MarketPricesPage';
+import { ProductTracePage } from './pages/ProductTracePage';
+import { DeveloperApiPage } from './pages/DeveloperApiPage';
 import { Header } from './components/shared/Header';
 import { Footer } from './components/shared/Footer';
 import { ProtectedRoute } from './components/shared/ProtectedRoute';
@@ -95,11 +98,14 @@ const KNOWN_PATHS = new Set([
   '/cooperatives',
   '/government',
   '/government/dashboard',
+  '/prices',
+  '/developers',
 ]);
 
 const FARMER_PROFILE_PATH_RE = /^\/farmers\/([a-zA-Z0-9_-]+)$/;
 const STOREFRONT_PATH_RE = /^\/store\/([a-zA-Z0-9_-]+)$/;
 const PRODUCT_DETAIL_PATH_RE = /^\/product\/([a-zA-Z0-9_-]+)$/;
+const TRACE_PATH_RE = /^\/trace\/([a-zA-Z0-9_-]+)$/;
 const ORDER_DETAIL_PATH_RE = /^\/orders\/([a-zA-Z0-9_-]+)$/;
 const DELIVERY_PATH_RE = /^\/delivery\/([a-zA-Z0-9_-]+)$/;
 const COOP_DETAIL_PATH_RE = /^\/cooperatives\/([a-zA-Z0-9_-]+)$/;
@@ -110,6 +116,7 @@ function normalizePath(raw: string): string {
   if (FARMER_PROFILE_PATH_RE.test(clean)) return clean;
   if (STOREFRONT_PATH_RE.test(clean)) return clean;
   if (PRODUCT_DETAIL_PATH_RE.test(clean)) return clean;
+  if (TRACE_PATH_RE.test(clean)) return clean;
   if (ORDER_DETAIL_PATH_RE.test(clean)) return clean;
   if (DELIVERY_PATH_RE.test(clean)) return clean;
   if (COOP_DETAIL_PATH_RE.test(clean)) return clean;
@@ -192,6 +199,8 @@ const AppShell: React.FC = () => {
   const activeStorefrontUid = storefrontMatch?.[1] ?? null;
   const productDetailMatch = PRODUCT_DETAIL_PATH_RE.exec(path);
   const activeProductId = productDetailMatch?.[1] ?? null;
+  const traceMatch = TRACE_PATH_RE.exec(path);
+  const activeTraceProductId = traceMatch?.[1] ?? null;
   const orderDetailMatch = ORDER_DETAIL_PATH_RE.exec(path);
   const activeOrderId = orderDetailMatch?.[1] ?? null;
   const deliveryMatch = DELIVERY_PATH_RE.exec(path);
@@ -249,13 +258,13 @@ const AppShell: React.FC = () => {
   ) {
     return (
       <ProtectedRoute onRedirectLogin={() => navigate('/login')}>
-        <div className="flex min-h-screen bg-[#FAFAF5] text-[#142119]">
-          <aside className="hidden w-60 shrink-0 flex-col border-r border-[#E0E5DC] bg-white lg:flex">
-            <div className="flex items-center justify-between border-b border-[#E0E5DC] px-5 py-4">
+        <div className="flex min-h-screen bg-[#F7FAF7] text-[#111E15]">
+          <aside className="hidden w-60 shrink-0 flex-col border-r border-[#E2EAE4] bg-white lg:flex">
+            <div className="flex items-center justify-between border-b border-[#E2EAE4] px-5 py-4">
               <button
                 type="button"
                 onClick={() => navigate('/')}
-                className="flex items-center gap-2 font-display text-lg font-semibold text-[#14532D]"
+                className="flex items-center gap-2 font-display text-lg font-bold text-[#14532D]"
               >
                 <AgriGoLogo className="h-6 w-6" />
                 AgriGo
@@ -264,7 +273,7 @@ const AppShell: React.FC = () => {
             <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
               {dashNavGroups.map((group) => (
                 <div key={group.label}>
-                  <p className="mb-1.5 px-3 text-[10px] font-semibold tracking-wider text-[#6B7A70] uppercase">
+                  <p className="mb-1.5 px-3 text-[10px] font-semibold tracking-wider text-[#64766A] uppercase">
                     {group.label}
                   </p>
                   <div className="space-y-0.5">
@@ -275,13 +284,13 @@ const AppShell: React.FC = () => {
                           key={item.id}
                           type="button"
                           onClick={() => openDashboardView(item.id)}
-                          className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors whitespace-nowrap ${
+                          className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition-colors whitespace-nowrap ${
                             active
-                              ? 'bg-[#ECFDF3] font-semibold text-[#14532D]'
-                              : 'font-medium text-[#4E5D53] hover:bg-[#FAFAF5] hover:text-[#142119]'
+                              ? 'bg-[#ECFDF5] font-semibold text-[#15803D]'
+                              : 'font-medium text-[#4B5D51] hover:bg-[#F7FAF7] hover:text-[#111E15]'
                           }`}
                         >
-                          <item.icon className={`h-4 w-4 shrink-0 ${active ? 'text-[#14532D]' : 'text-[#6B7A70]'}`} />
+                          <item.icon className={`h-4 w-4 shrink-0 ${active ? 'text-[#15803D]' : 'text-[#64766A]'}`} />
                           {item.label}
                         </button>
                       );
@@ -548,9 +557,9 @@ const AppShell: React.FC = () => {
     );
   }
 
-  // Public Phase 1 Layout (Header + Route Page + Footer)
+  // Public Layout (Header + Route Page + Footer)
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAFAF5] text-[#142119]">
+    <div className="flex min-h-screen flex-col bg-[#F7FAF7] text-[#111E15]">
       <Header currentPath={path} onNavigate={navigate} />
 
       {authError && (
@@ -601,6 +610,14 @@ const AppShell: React.FC = () => {
             onNavigate={navigate}
           />
         )}
+        {activeTraceProductId && (
+          <ProductTracePage
+            productId={activeTraceProductId}
+            onNavigate={navigate}
+          />
+        )}
+        {path === '/prices' && <MarketPricesPage onNavigate={navigate} />}
+        {path === '/developers' && <DeveloperApiPage onNavigate={navigate} />}
         {path === '/cart' && <CartPage onNavigate={navigate} />}
         {path === '/checkout' && <CheckoutPage onNavigate={navigate} />}
         {path === '/orders' && (

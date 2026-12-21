@@ -543,7 +543,7 @@ export const AssistantView: React.FC<{
                       type="button"
                       disabled={loading}
                       onClick={() => handleChatSend(s)}
-                      className="rounded-xl border border-[#E0E5DC] bg-[#FAFAF5] p-3 text-left text-xs leading-relaxed text-[#142119] hover:border-[#14532D]"
+                      className="agrigo-card-lift rounded-xl border border-[#E0E5DC] bg-[#FAFAF5] p-3.5 text-left text-xs leading-relaxed text-[#142119] hover:border-[#14532D] hover:bg-white"
                     >
                       {s}
                     </button>
@@ -555,18 +555,27 @@ export const AssistantView: React.FC<{
                 {messages.map((m) => (
                   <div
                     key={m.id}
-                    className={`rounded-xl p-4 text-sm leading-relaxed ${
+                    className={`agrigo-enter rounded-xl p-4 text-sm leading-relaxed ${
                       m.role === 'user'
-                        ? 'ml-auto max-w-[85%] bg-[#14532D] text-white'
+                        ? 'ml-auto max-w-[85%] bg-[#14532D] text-white shadow-xs'
                         : 'max-w-[94%] border border-[#E0E5DC] bg-[#FAFAF5] text-[#142119]'
                     }`}
                   >
                     <div className="whitespace-pre-wrap">{m.text}</div>
                     {m.role === 'assistant' && m.citations && m.citations.length > 0 && (
-                      <div className="mt-3 border-t border-[#E0E5DC] pt-2 text-[11px] text-[#4E5D53]">
-                        <span className="font-semibold text-[#14532D]">References: </span>
-                        {m.citations.map((ct) => `${ct.title} (${ct.source})`).join(' · ')}
-                      </div>
+                      <details className="mt-3 border-t border-[#E0E5DC] pt-2 text-[11px] text-[#4E5D53] group">
+                        <summary className="cursor-pointer select-none font-semibold text-[#14532D] hover:underline">
+                          References ({m.citations.length})
+                        </summary>
+                        <ul className="mt-2 space-y-1 pl-3 list-disc">
+                          {m.citations.map((ct) => (
+                            <li key={ct.id || ct.title}>
+                              <span className="font-medium text-[#142119]">{ct.title}</span>
+                              {ct.source ? ` (${ct.source})` : ''}
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
                     )}
                     {m.role === 'assistant' && (
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E0E5DC] pt-2 text-[11px] text-[#4E5D53]">
@@ -577,7 +586,7 @@ export const AssistantView: React.FC<{
                               type="button"
                               aria-label="Helpful"
                               onClick={() => handleFeedback(m.id, activeConvId, 'helpful')}
-                              className={`rounded p-1 hover:bg-white ${
+                              className={`rounded p-1 transition-all hover:bg-white active:scale-90 ${
                                 feedbackSent[m.id] === 'helpful' ? 'text-[#14532D]' : ''
                               }`}
                             >
@@ -587,7 +596,7 @@ export const AssistantView: React.FC<{
                               type="button"
                               aria-label="Not helpful"
                               onClick={() => handleFeedback(m.id, activeConvId, 'not_helpful')}
-                              className={`rounded p-1 hover:bg-white ${
+                              className={`rounded p-1 transition-all hover:bg-white active:scale-90 ${
                                 feedbackSent[m.id] === 'not_helpful' ? 'text-[#9B2C2C]' : ''
                               }`}
                             >
@@ -600,9 +609,16 @@ export const AssistantView: React.FC<{
                   </div>
                 ))}
                 {loading && (
-                  <p className="text-xs text-[#4E5D53]">
-                    {language === 'fil' ? 'Kumukuha ng gabay mula sa Gemini...' : 'Generating guidance from Gemini...'}
-                  </p>
+                  <div className="agrigo-enter inline-flex items-center gap-2.5 rounded-xl border border-[#E0E5DC] bg-[#FAFAF5] px-4 py-3 text-xs text-[#4E5D53]" role="status" aria-live="polite">
+                    <span className="inline-flex items-center gap-1" aria-hidden="true">
+                      <span className="agrigo-typing-dot h-1.5 w-1.5 rounded-full bg-[#14532D]" style={{ animationDelay: '0ms' }} />
+                      <span className="agrigo-typing-dot h-1.5 w-1.5 rounded-full bg-[#22C55E]" style={{ animationDelay: '160ms' }} />
+                      <span className="agrigo-typing-dot h-1.5 w-1.5 rounded-full bg-[#EAB308]" style={{ animationDelay: '320ms' }} />
+                    </span>
+                    <span>
+                      {language === 'fil' ? 'Kumukuha ng gabay mula sa Gemini...' : 'Generating guidance from Gemini...'}
+                    </span>
+                  </div>
                 )}
               </div>
             )}

@@ -66,17 +66,17 @@ export const DashboardView: React.FC<{
     setLoading(true);
     const uid = firebaseUser.uid;
     Promise.all([
-      getDocs(query(collection(db, 'products'), where('sellerId', '==', uid), limit(100))),
-      getDocs(query(collection(db, 'orders'), where('sellerId', '==', uid), limit(100))),
-      getDocs(query(collection(db, 'orders'), where('buyerId', '==', uid), limit(100))),
-      getDocs(query(collection(db, 'farmPlans'), where('ownerId', '==', uid), limit(50))),
+      getDocs(query(collection(db, 'products'), where('sellerId', '==', uid), limit(100))).catch(() => null),
+      getDocs(query(collection(db, 'orders'), where('sellerId', '==', uid), limit(100))).catch(() => null),
+      getDocs(query(collection(db, 'orders'), where('buyerId', '==', uid), limit(100))).catch(() => null),
+      getDocs(query(collection(db, 'farmPlans'), where('ownerId', '==', uid), limit(50))).catch(() => null),
       getDoc(doc(db, 'farmerVerifications', `ver_${uid}`)).catch(() => null),
     ])
       .then(([pSnap, sSnap, bSnap, fSnap, vSnap]) => {
-        setProducts(pSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Product, 'id'>) })));
-        setSellerOrders(sSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Order, 'id'>) })));
-        setBuyerOrders(bSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Order, 'id'>) })));
-        setFarmPlans(fSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<FarmPlan, 'id'>) })));
+        if (pSnap) setProducts(pSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Product, 'id'>) })));
+        if (sSnap) setSellerOrders(sSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Order, 'id'>) })));
+        if (bSnap) setBuyerOrders(bSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Order, 'id'>) })));
+        if (fSnap) setFarmPlans(fSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<FarmPlan, 'id'>) })));
         if (vSnap && vSnap.exists()) {
           setVerificationDoc({
             id: vSnap.id,
@@ -223,7 +223,7 @@ export const DashboardView: React.FC<{
           </div>
           <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-[#E6ECE2]">
             <div
-              className="h-full rounded-full bg-[#14532D] transition-all duration-300"
+              className="agrigo-progress-fill h-full rounded-full bg-gradient-to-r from-[#14532D] to-[#22C55E] transition-all duration-500"
               style={{ width: `${completion.percent}%` }}
             />
           </div>
@@ -333,21 +333,21 @@ export const DashboardView: React.FC<{
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-[#E0E5DC] bg-white p-5">
+          <div className="agrigo-card-lift agrigo-enter rounded-xl border border-[#E0E5DC] bg-white p-5 hover:border-[#14532D]/35" style={{ animationDelay: '0ms' }}>
             <p className="text-xs text-[#4E5D53]">Total / Active listings</p>
             <p className="mt-2 font-mono text-2xl font-semibold text-[#142119] tabular-nums">
               {metrics.totalProducts} / {metrics.activeListings}
             </p>
             <p className="mt-1 text-xs text-[#4E5D53]">Upcoming harvests: {metrics.upcomingHarvests}</p>
           </div>
-          <div className="rounded-xl border border-[#E0E5DC] bg-white p-5">
+          <div className="agrigo-card-lift agrigo-enter rounded-xl border border-[#E0E5DC] bg-white p-5 hover:border-[#14532D]/35" style={{ animationDelay: '70ms' }}>
             <p className="text-xs text-[#4E5D53]">Completed sales orders</p>
             <p className="mt-2 font-mono text-2xl font-semibold text-[#142119] tabular-nums">
               {metrics.completedOrders}
             </p>
             <p className="mt-1 text-xs text-[#4E5D53]">Buyer orders placed: {buyerOrders.length}</p>
           </div>
-          <div className="rounded-xl border border-[#E0E5DC] bg-white p-5">
+          <div className="agrigo-card-lift agrigo-enter rounded-xl border border-[#E0E5DC] bg-white p-5 hover:border-[#14532D]/35" style={{ animationDelay: '140ms' }}>
             <p className="text-xs text-[#4E5D53]">Gross completed sales</p>
             <p className="mt-2 font-mono text-2xl font-semibold text-[#142119] tabular-nums">
               {formatPHP(metrics.totalSales)}
@@ -356,7 +356,7 @@ export const DashboardView: React.FC<{
               Est. net after {settings.commissionRatePct}% fee: {formatPHP(metrics.estimatedEarnings)}
             </p>
           </div>
-          <div className="rounded-xl border border-[#E0E5DC] bg-white p-5">
+          <div className="agrigo-card-lift agrigo-enter rounded-xl border border-[#E0E5DC] bg-white p-5 hover:border-[#14532D]/35" style={{ animationDelay: '210ms' }}>
             <p className="text-xs text-[#4E5D53]">Active crop plans</p>
             <p className="mt-2 font-mono text-2xl font-semibold text-[#142119] tabular-nums">
               {farmPlans.length}

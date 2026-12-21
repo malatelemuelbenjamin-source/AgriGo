@@ -22,7 +22,7 @@ import {
   PUBLIC_USER_ROLES,
 } from '../lib/constants';
 import type { HarvestStatus, Product, ProductCategory, PublicProfile } from '../lib/types';
-import { CategoryCard, ProductCard } from '../components/shared/Cards';
+import { CategoryCard, FarmerCard, ProductCard } from '../components/shared/Cards';
 import { EmptyState, ErrorState, LoadingState } from '../components/shared/States';
 
 const PAGE_SIZE = 12;
@@ -35,6 +35,7 @@ export const MarketplacePage: React.FC<{
   const catalogRef = useRef<HTMLElement>(null);
 
   const [products, setProducts] = useState<Product[]>([]);
+  const [sellers, setSellers] = useState<PublicProfile[]>([]);
   const [verifiedMap, setVerifiedMap] = useState<Map<string, boolean>>(new Map());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -78,9 +79,10 @@ export const MarketplacePage: React.FC<{
         prodSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Product, 'id'>) }))
       );
       if (profSnap) {
+        const list = profSnap.docs.map((d) => d.data() as PublicProfile);
+        setSellers(list);
         const map = new Map<string, boolean>();
-        profSnap.docs.forEach((d) => {
-          const p = d.data() as PublicProfile;
+        list.forEach((p) => {
           map.set(p.uid, normalizeVerificationStatus(p.verificationStatus) === 'verified');
         });
         setVerifiedMap(map);
@@ -204,13 +206,35 @@ export const MarketplacePage: React.FC<{
 
     return {
       featured,
-      freshHarvest: availableNow.slice(0, 3),
+      freshHarvest: availableNow.slice(0, 6),
       availableNow: availableNow.slice(0, 6),
       upcomingHarvest: upcomingHarvest.slice(0, 6),
       nearYou,
       recentlyAdded,
     };
   }, [products, publicProfile?.municipality]);
+
+  const featuredSellers = useMemo(() => {
+    const countMap = new Map<string, number>();
+    for (const p of products) {
+      if (p.status === 'active' && p.sellerId) {
+        countMap.set(p.sellerId, (countMap.get(p.sellerId) ?? 0) + 1);
+      }
+    }
+    return sellers
+      .filter((s) => s.role === 'farmer' || s.role === 'seller' || s.role === 'cooperative')
+      .sort((a, b) => {
+        const af = a.featured ? 1 : 0;
+        const bf = b.featured ? 1 : 0;
+        if (af !== bf) return bf - af;
+        const av = a.verificationStatus === 'verified' ? 1 : 0;
+        const bv = b.verificationStatus === 'verified' ? 1 : 0;
+        if (av !== bv) return bv - av;
+        return (countMap.get(b.uid) ?? 0) - (countMap.get(a.uid) ?? 0);
+      })
+      .slice(0, 3)
+      .map((seller) => ({ seller, listingCount: countMap.get(seller.uid) ?? 0 }));
+  }, [sellers, products]);
 
   const scrollToCatalog = () => {
     catalogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -259,21 +283,21 @@ export const MarketplacePage: React.FC<{
   return (
     <div className="space-y-12 pb-16">
       {/* A. Marketplace Hero Banner */}
-      <section className="relative overflow-hidden border-b border-[#E0E5DC] bg-[#14532D]">
+      <section className="relative overflow-hidden border-b border-[#E2EAE4] bg-gradient-to-br from-white via-[#F5FBF6] to-[#EAF5ED]">
         <img
           src={LANDSCAPE_IMAGE}
           alt="Fresh harvests and farms in Marinduque, Philippines"
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.07]"
         />
-        <div className="relative mx-auto max-w-[1200px] px-5 py-16 sm:px-6 md:py-20">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-medium tracking-wide text-[#EAB308]">
+        <div className="relative mx-auto max-w-[1200px] px-5 py-12 sm:px-6 md:py-16">
+          <div className="agrigo-enter max-w-2xl">
+            <p className="text-xs font-semibold tracking-wide text-[#15803D]">
               AgriGo Agricultural Marketplace
             </p>
-            <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-2.5 font-display text-3xl font-extrabold tracking-[-0.03em] text-[#111E15] sm:text-5xl">
               Fresh From Our Farms, Straight to You.
             </h1>
-            <p className="mt-4 text-sm leading-relaxed text-[#ECFDF3] sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-[#4B5D51] sm:text-base">
               Discover agricultural products from local Filipino farmers and support their growing
               businesses. Browse real published harvests and connect directly with growers.
             </p>
@@ -281,7 +305,7 @@ export const MarketplacePage: React.FC<{
               <button
                 type="button"
                 onClick={scrollToCatalog}
-                className="rounded-lg bg-[#EAB308] px-5 py-2.5 text-sm font-semibold text-[#422006] transition-colors hover:bg-[#FACC15]"
+                className="rounded-xl bg-[#15803D] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_22px_-10px_rgba(21,128,61,0.55)] transition-all hover:-translate-y-0.5 hover:bg-[#14532D]"
               >
                 Explore Products
               </button>
@@ -290,7 +314,7 @@ export const MarketplacePage: React.FC<{
                 onClick={() =>
                   onNavigate(publicProfile ? '/dashboard/products' : '/register')
                 }
-                className="rounded-lg border border-white/40 bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                className="rounded-xl border border-[#CBD7CE] bg-white px-5 py-2.5 text-sm font-semibold text-[#111E15] transition-all hover:-translate-y-0.5 hover:border-[#15803D]/50 hover:bg-[#F7FAF7]"
               >
                 Become a Seller
               </button>
@@ -298,9 +322,9 @@ export const MarketplacePage: React.FC<{
           </div>
 
           {/* B. Marketplace Search Bar */}
-          <div className="mt-8 flex max-w-3xl flex-col gap-2 rounded-2xl bg-white p-2 shadow-lg sm:flex-row sm:items-center">
+          <div className="mt-8 flex max-w-3xl flex-col gap-2 rounded-2xl border border-[#E2EAE4] bg-white p-2 shadow-[0_14px_34px_-18px_rgba(17,30,21,0.18)] sm:flex-row sm:items-center">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute top-3 left-3.5 h-4 w-4 text-[#4E5D53]" />
+              <Search className="pointer-events-none absolute top-3 left-3.5 h-4 w-4 text-[#64766A]" />
               <input
                 type="text"
                 value={searchTerm}
@@ -309,13 +333,13 @@ export const MarketplacePage: React.FC<{
                   setVisibleCount(PAGE_SIZE);
                 }}
                 placeholder="Search products, categories, farmer names, farm names, or locations..."
-                className="w-full rounded-xl py-2.5 pr-4 pl-10 text-sm text-[#142119] focus:outline-none"
+                className="w-full rounded-xl py-2.5 pr-4 pl-10 text-sm text-[#111E15] placeholder:text-[#77887C] focus:outline-none"
               />
             </div>
             <button
               type="button"
               onClick={scrollToCatalog}
-              className="rounded-xl bg-[#14532D] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0F3F22] whitespace-nowrap"
+              className="rounded-xl bg-[#15803D] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#14532D] whitespace-nowrap"
             >
               Search Listings
             </button>
@@ -365,6 +389,38 @@ export const MarketplacePage: React.FC<{
         </section>
 
         {/* D. Curated Real Firestore Collections */}
+        {!loading && !error && featuredSellers.length > 0 && !hasActiveFilters && (
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className="text-2xl font-bold tracking-tight text-[#111E15]">
+                  Featured Sellers
+                </h2>
+                <p className="mt-1 text-sm text-[#4B5D51]">
+                  Featured and verified local growers &amp; cooperatives selling directly on AgriGo.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('/farmers')}
+                className="text-xs font-semibold text-[#15803D] hover:underline"
+              >
+                View all sellers →
+              </button>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {featuredSellers.map(({ seller, listingCount }) => (
+                <FarmerCard
+                  key={seller.uid}
+                  farmer={seller}
+                  listingCount={listingCount}
+                  onClick={() => onNavigate(`/store/${seller.uid}`)}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
         {!loading && !error && products.length > 0 && !hasActiveFilters && (
           <div className="space-y-12">
             {renderCollectionRow(
@@ -373,8 +429,8 @@ export const MarketplacePage: React.FC<{
               collections.featured
             )}
             {renderCollectionRow(
-              'Fresh Harvest',
-              'Recently published confirmed harvests ready now.',
+              'Fresh on the Market',
+              'Newest confirmed harvests ready for direct order right now.',
               collections.freshHarvest,
               () => {
                 setHarvestFilter('available_now');
@@ -464,8 +520,9 @@ export const MarketplacePage: React.FC<{
             </div>
           </div>
 
-          {showFilters && (
-            <div className="grid gap-3 rounded-2xl border border-[#E0E5DC] bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className={`agrigo-collapse ${showFilters ? 'is-open' : ''}`}>
+            <div>
+              <div className="grid gap-3 rounded-2xl border border-[#E0E5DC] bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
               <label className="block">
                 <span className="text-[11px] font-medium text-[#4E5D53]">Category</span>
                 <select
@@ -579,8 +636,9 @@ export const MarketplacePage: React.FC<{
                 />
                 Verified farmers only
               </label>
+              </div>
             </div>
-          )}
+          </div>
 
           {error && <ErrorState message={error} onRetry={loadMarketplace} />}
 

@@ -5,6 +5,14 @@ import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { checkServerFirestoreReady, verifyBearerUser } from './server/firebaseAdmin';
 import {
+  getPublicApiFarms,
+  getPublicApiOverview,
+  getPublicApiPrices,
+  getPublicApiProducts,
+  getPublicApiTrace,
+  publicApiRateLimit,
+} from './server/publicApiEngine';
+import {
   executeCheckout,
   getAdminOrderSummary,
   HttpError,
@@ -679,6 +687,74 @@ async function createApp() {
     const caller = await verifyBearerUser(req);
     res.json(await reviewGovernmentOffice(caller, String(req.params.officeId), req.body ?? {}));
   }));
+
+  // Public Read-Only Developer API v1 (PII-free, rate-limited)
+  app.get('/api/public/v1/overview', publicApiRateLimit, async (_req, res) => {
+    try {
+      res.setHeader('Cache-Control', 'public, max-age=15');
+      res.json(await getPublicApiOverview());
+    } catch {
+      res.status(500).json({ error: 'Unable to load platform overview.' });
+    }
+  });
+  app.get('/api/public/v1/products', publicApiRateLimit, async (req, res) => {
+    try {
+      res.setHeader('Cache-Control', 'public, max-age=15');
+      res.json(
+        await getPublicApiProducts({
+          category: typeof req.query.category === 'string' ? req.query.category : undefined,
+          municipality: typeof req.query.municipality === 'string' ? req.query.municipality : undefined,
+          harvestStatus: typeof req.query.harvestStatus === 'string' ? req.query.harvestStatus : undefined,
+          q: typeof req.query.q === 'string' ? req.query.q : undefined,
+          limit: typeof req.query.limit === 'string' ? Number(req.query.limit) : undefined,
+        })
+      );
+    } catch {
+      res.status(500).json({ error: 'Unable to load marketplace products.' });
+    }
+  });
+  app.get('/api/public/v1/prices', publicApiRateLimit, async (req, res) => {
+    try {
+      res.setHeader('Cache-Control', 'public, max-age=15');
+      res.json(
+        await getPublicApiPrices({
+          category: typeof req.query.category === 'string' ? req.query.category : undefined,
+          municipality: typeof req.query.municipality === 'string' ? req.query.municipality : undefined,
+          harvestStatus: typeof req.query.harvestStatus === 'string' ? req.query.harvestStatus : undefined,
+          q: typeof req.query.q === 'string' ? req.query.q : undefined,
+        })
+      );
+    } catch {
+      res.status(500).json({ error: 'Unable to compute live market prices.' });
+    }
+  });
+  app.get('/api/public/v1/farms', publicApiRateLimit, async (req, res) => {
+    try {
+      res.setHeader('Cache-Control', 'public, max-age=15');
+      res.json(
+        await getPublicApiFarms({
+          municipality: typeof req.query.municipality === 'string' ? req.query.municipality : undefined,
+          verifiedOnly: req.query.verified === 'true',
+          limit: typeof req.query.limit === 'string' ? Number(req.query.limit) : undefined,
+        })
+      );
+    } catch {
+      res.status(500).json({ error: 'Unable to load public farms.' });
+    }
+  });
+  app.get('/api/public/v1/trace/:productId', publicApiRateLimit, async (req, res) => {
+    try {
+      const record = await getPublicApiTrace(String(req.params.productId));
+      if (!record) {
+        res.status(404).json({ error: 'Active product traceability record not found.' });
+        return;
+      }
+      res.setHeader('Cache-Control', 'public, max-age=30');
+      res.json(record);
+    } catch {
+      res.status(500).json({ error: 'Unable to load product traceability record.' });
+    }
+  });
 
   if (isProd) {
     const distPath = path.resolve(__dirname, 'dist');

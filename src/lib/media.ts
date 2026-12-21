@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { deleteDoc, doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { db, handleFirestoreError, OperationType, safeId } from './firebase';
+import { auth, db, handleFirestoreError, OperationType, safeId } from './firebase';
 
 export type MediaKind =
   | 'avatar'
@@ -59,6 +59,9 @@ export async function uploadMediaAsset(
   caption = '',
   onProgress?: (pct: number) => void
 ): Promise<string> {
+  if (!auth.currentUser || auth.currentUser.uid !== ownerId) {
+    throw new Error('Please sign in to upload photos.');
+  }
   onProgress?.(15);
   const { dataUrl, mimeType } = await compressImageFile(file);
   onProgress?.(55);
@@ -66,11 +69,11 @@ export async function uploadMediaAsset(
   try {
     onProgress?.(75);
     await setDoc(doc(db, 'media', mediaId), {
-      ownerId,
+      ownerId: auth.currentUser.uid,
       kind,
       mimeType,
       dataUrl,
-      caption: caption.slice(0, 200),
+      caption: caption.trim().slice(0, 200),
       createdAt: serverTimestamp(),
     });
     mediaCache.set(mediaId, dataUrl);

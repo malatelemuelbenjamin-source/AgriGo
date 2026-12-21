@@ -499,7 +499,11 @@ export const ProfileView: React.FC<{
       setStatusMsg('Verification application submitted for administrator review.');
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Unable to submit verification application.');
-      handleFirestoreError(err, OperationType.WRITE, `farmerVerifications/${verId}`);
+      try {
+        handleFirestoreError(err, OperationType.WRITE, `farmerVerifications/${verId}`);
+      } catch {
+        // Error context logged; already surfaced to user via errorMsg.
+      }
     } finally {
       setSubmittingVer(false);
     }

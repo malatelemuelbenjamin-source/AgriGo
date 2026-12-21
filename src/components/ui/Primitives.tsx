@@ -11,17 +11,17 @@ export const AgriGoLogo: React.FC<{ className?: string }> = ({ className = 'h-7 
     aria-hidden="true"
     className={className}
   >
-    <rect width="40" height="40" rx="10" fill="#14532D" />
+    <rect width="40" height="40" rx="11" fill="#15803D" />
     <path
       d="M20 30V17.5M20 17.5C20 11.8 24.4 9 29.8 9C29.8 14.8 26.6 17.5 20 17.5ZM20 21C20 16.2 16.2 12.8 10.2 12.8C10.2 18.4 13.7 21 20 21Z"
-      stroke="#FAFAF5"
+      stroke="#FFFFFF"
       strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
     <path
       d="M11.5 30.5C14.5 28.4 17.2 27.6 20 27.6C22.8 27.6 25.5 28.4 28.5 30.5"
-      stroke="#EAB308"
+      stroke="#FCD34D"
       strokeWidth="2.2"
       strokeLinecap="round"
     />
@@ -36,11 +36,11 @@ export const SectionHeader: React.FC<{
 }> = ({ kicker, title, description, action }) => (
   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
     <div className="max-w-2xl">
-      {kicker && <p className="text-xs font-semibold tracking-wide text-[#795548]">{kicker}</p>}
-      <h2 className={`${kicker ? 'mt-2' : ''} text-2xl font-semibold tracking-tight text-[#142119] sm:text-3xl`}>
+      {kicker && <p className="text-xs font-semibold tracking-wide text-[#15803D]">{kicker}</p>}
+      <h2 className={`${kicker ? 'mt-1.5' : ''} text-2xl font-bold tracking-tight text-[#111E15] sm:text-3xl`}>
         {title}
       </h2>
-      {description && <p className="mt-2 text-sm leading-relaxed text-[#4E5D53]">{description}</p>}
+      {description && <p className="mt-2 text-sm leading-relaxed text-[#4B5D51]">{description}</p>}
     </div>
     {action && <div className="shrink-0">{action}</div>}
   </div>
@@ -76,12 +76,12 @@ export const ResilientImage: React.FC<{
   if (!resolvedSrc || failed) {
     return (
       <div
-        className={`${aspectClass} ${className} flex flex-col items-center justify-center bg-gradient-to-br from-[#F3F4EE] via-[#FAFAF5] to-[#ECFDF3]/60 text-[#14532D]`}
+        className={`${aspectClass} ${className} flex flex-col items-center justify-center bg-gradient-to-br from-[#F0F6F1] via-[#F7FAF7] to-[#ECFDF5] text-[#15803D]`}
         role="img"
         aria-label={alt}
       >
         <Sprout className="h-7 w-7 stroke-[1.4] opacity-55" />
-        <span className="mt-2 px-4 text-center text-[11px] font-medium text-[#4E5D53]">
+        <span className="mt-2 px-4 text-center text-[11px] font-medium text-[#4B5D51]">
           {allowCategoryFallback ? alt : 'No photo uploaded yet'}
         </span>
       </div>
@@ -89,7 +89,7 @@ export const ResilientImage: React.FC<{
   }
 
   return (
-    <div className={`${aspectClass} ${className} overflow-hidden bg-[#F3F4EE]`}>
+    <div className={`${aspectClass} ${className} overflow-hidden bg-[#F0F6F1]`}>
       <img
         src={resolvedSrc}
         alt={alt}
@@ -163,17 +163,17 @@ export const EmptyState: React.FC<{
   actionLabel?: string;
   onAction?: () => void;
 }> = ({ title, description, actionLabel, onAction }) => (
-  <div className="flex flex-col items-center justify-center rounded-xl border border-[#E0E5DC] bg-white px-6 py-12 text-center">
-    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F3F4EE] text-[#795548]">
+  <div className="flex flex-col items-center justify-center rounded-2xl border border-[#E2EAE4] bg-white px-6 py-12 text-center">
+    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#ECFDF5] text-[#15803D]">
       <Sprout className="h-6 w-6 stroke-[1.5]" />
     </div>
-    <h3 className="mt-4 text-lg font-semibold text-[#142119]">{title}</h3>
-    <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#4E5D53]">{description}</p>
+    <h3 className="mt-4 text-lg font-bold text-[#111E15]">{title}</h3>
+    <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#4B5D51]">{description}</p>
     {actionLabel && onAction && (
       <button
         type="button"
         onClick={onAction}
-        className="mt-6 inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#14532D] px-5 py-2.5 text-sm font-medium text-white transition-all duration-150 hover:bg-[#0F3F22] active:scale-[0.985] whitespace-nowrap"
+        className="mt-6 inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#15803D] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#14532D] active:scale-[0.985] whitespace-nowrap"
       >
         {actionLabel}
       </button>
@@ -201,25 +201,25 @@ export const Modal: React.FC<{
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#142119]/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
+      className="agrigo-backdrop fixed inset-0 z-50 flex items-end justify-center bg-[#142119]/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="agrigo-modal-title"
       onClick={onClose}
     >
       <div
-        className={`agrigo-enter max-h-[92vh] w-full ${maxWidthClass} overflow-y-auto rounded-t-2xl border border-[#E0E5DC] bg-white p-6 shadow-xl sm:rounded-2xl`}
+        className={`agrigo-modal max-h-[92vh] w-full ${maxWidthClass} overflow-y-auto rounded-t-2xl border border-[#E2EAE4] bg-white p-6 shadow-2xl sm:rounded-2xl`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-5 flex items-center justify-between border-b border-[#E0E5DC] pb-4">
-          <h2 id="agrigo-modal-title" className="text-xl font-semibold text-[#142119]">
+        <div className="mb-5 flex items-center justify-between border-b border-[#E2EAE4] pb-4">
+          <h2 id="agrigo-modal-title" className="text-xl font-bold text-[#111E15]">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-2 text-[#4E5D53] transition-colors hover:bg-[#F3F4EE] hover:text-[#142119]"
+            className="rounded-xl p-2 text-[#4B5D51] transition-colors hover:bg-[#F0F6F1] hover:text-[#111E15]"
           >
             <X className="h-5 w-5" />
           </button>

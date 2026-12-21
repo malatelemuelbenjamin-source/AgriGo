@@ -15,6 +15,7 @@ import {
   Calendar,
   MapPin,
   MessageSquare,
+  ShieldCheck,
   ShoppingBag,
   Store,
   UserCircle2,
@@ -130,7 +131,11 @@ export const ProductDetailPage: React.FC<{
       setInquiryStatus('Your inquiry has been sent to the farmer inside AgriGo.');
     } catch (err) {
       setInquiryError(err instanceof Error ? err.message : 'Unable to send inquiry.');
-      handleFirestoreError(err, OperationType.CREATE, 'notifications');
+      try {
+        handleFirestoreError(err, OperationType.CREATE, 'notifications');
+      } catch {
+        // Error context logged; already surfaced to user via inquiryError.
+      }
     } finally {
       setSending(false);
     }
@@ -198,12 +203,16 @@ export const ProductDetailPage: React.FC<{
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Gallery */}
         <div className="space-y-3 lg:col-span-6">
-          <div className="overflow-hidden rounded-2xl border border-[#E0E5DC] bg-white">
+          <div
+            key={activeMediaId || 'empty'}
+            className="agrigo-enter overflow-hidden rounded-2xl border border-[#E0E5DC] bg-white shadow-xs"
+          >
             <ResilientImage
               mediaId={activeMediaId}
               allowCategoryFallback={false}
               alt={product.title}
               aspectClass="aspect-[4/3]"
+              className="[&_img]:transition-transform [&_img]:duration-500 [&_img]:ease-[cubic-bezier(0.16,1,0.3,1)] hover:[&_img]:scale-[1.04]"
             />
           </div>
           {images.length > 1 && (
@@ -213,10 +222,10 @@ export const ProductDetailPage: React.FC<{
                   key={id}
                   type="button"
                   onClick={() => setActiveIdx(i)}
-                  className={`h-16 w-20 shrink-0 overflow-hidden rounded-xl border transition-colors ${
+                  className={`h-16 w-20 shrink-0 overflow-hidden rounded-xl border transition-all duration-200 ${
                     i === activeIdx
-                      ? 'border-[#14532D] ring-1 ring-[#14532D]/40'
-                      : 'border-[#E0E5DC]'
+                      ? 'scale-[1.03] border-[#14532D] ring-2 ring-[#14532D]/30 shadow-xs'
+                      : 'border-[#E0E5DC] opacity-75 hover:opacity-100 hover:border-[#14532D]/45'
                   }`}
                 >
                   <ResilientImage
@@ -399,6 +408,15 @@ export const ProductDetailPage: React.FC<{
             >
               <MessageSquare className="h-4 w-4" />
               Send Inquiry to Farmer
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate(`/trace/${product.id}`)}
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#E2EAE4] bg-[#F7FAF7] px-5 py-2.5 text-xs font-semibold text-[#15803D] transition-colors hover:border-[#15803D] hover:bg-[#ECFDF5]"
+            >
+              <ShieldCheck className="h-4 w-4" />
+              Trace Farm-to-Table Origin
             </button>
           </div>
 
