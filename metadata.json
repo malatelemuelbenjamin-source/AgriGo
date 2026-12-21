@@ -1,0 +1,6 @@
+{
+  "name": "AgriGo",
+  "description": "Grow More. Earn More. Connect More. A complete agricultural marketplace, farm planning, delivery logistics, AI farming assistant, and cooperative ecosystem starting in Marinduque, Philippines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

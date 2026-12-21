@@ -1,0 +1,456 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account record containing PII, role assignment, and privacy settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "role": {
+          "type": "string",
+          "enum": ["farmer", "buyer", "seller", "rider", "cooperative", "organization"]
+        },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "fil"] },
+        "accountStatus": { "type": "string", "enum": ["active", "restricted", "suspended"] },
+        "privacyPublicPhone": { "type": "boolean" },
+        "privacyPublicLocation": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "displayName", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Publicly visible digital identity for farmers, buyers, sellers, riders, cooperatives, and organizations.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": {
+          "type": "string",
+          "enum": ["farmer", "buyer", "seller", "rider", "cooperative", "organization"]
+        },
+        "farmId": { "type": "string", "maxLength": 128 },
+        "farmName": { "type": "string", "maxLength": 140 },
+        "bio": { "type": "string", "maxLength": 1200 },
+        "municipality": { "type": "string", "maxLength": 100 },
+        "barangay": { "type": "string", "maxLength": 100 },
+        "province": { "type": "string", "maxLength": 100 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "fil"] },
+        "farmSizeHa": { "type": "number" },
+        "sizeUnit": { "type": "string", "enum": ["hectares", "sqm"] },
+        "landTenure": { "type": "string", "maxLength": 80 },
+        "primaryActivities": { "type": "array" },
+        "primaryCrops": { "type": "array" },
+        "secondaryCrops": { "type": "array" },
+        "agriculturalProducts": { "type": "array" },
+        "farmingMethods": { "type": "array" },
+        "expectedHarvestPeriods": { "type": "array" },
+        "farmingYears": { "type": "number" },
+        "vehicleType": { "type": "string", "maxLength": 80 },
+        "serviceMunicipalities": { "type": "array" },
+        "riderAvailable": { "type": "boolean" },
+        "avatarMediaId": { "type": "string", "maxLength": 128 },
+        "coverMediaId": { "type": "string", "maxLength": 128 },
+        "farmGalleryIds": { "type": "array" },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["not_applied", "pending_review", "under_review", "verified", "rejected", "info_required", "unverified", "pending"]
+        },
+        "verificationNote": { "type": "string", "maxLength": 600 },
+        "featured": { "type": "boolean" },
+        "subscriptionTier": {
+          "type": "string",
+          "enum": ["free", "featured_farm", "premium_dashboard", "farm_business"]
+        },
+        "profileCompletion": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "FarmProfile": {
+      "title": "FarmProfile",
+      "description": "Separate digital farm record linked to a registered farmer account.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "farmName": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "locationText": { "type": "string", "maxLength": 240 },
+        "municipality": { "type": "string", "maxLength": 100 },
+        "barangay": { "type": "string", "maxLength": 100 },
+        "province": { "type": "string", "maxLength": 100 },
+        "farmSize": { "type": "number" },
+        "sizeUnit": { "type": "string", "enum": ["hectares", "sqm"] },
+        "landOwnership": { "type": "string", "maxLength": 80 },
+        "yearsExperience": { "type": "number" },
+        "primaryActivities": { "type": "array" },
+        "primaryCrops": { "type": "array" },
+        "secondaryCrops": { "type": "array" },
+        "agriculturalProducts": { "type": "array" },
+        "farmingMethods": { "type": "array" },
+        "expectedHarvestPeriods": { "type": "array" },
+        "productionInfo": { "type": "string", "maxLength": 1200 },
+        "coverMediaId": { "type": "string", "maxLength": 128 },
+        "galleryIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "farmName", "createdAt", "updatedAt"]
+    },
+    "FarmerVerification": {
+      "title": "FarmerVerification",
+      "description": "Farmer verification application reviewed strictly by authorized administrators.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "applicantName": { "type": "string", "maxLength": 120 },
+        "farmName": { "type": "string", "maxLength": 140 },
+        "municipality": { "type": "string", "maxLength": 100 },
+        "barangay": { "type": "string", "maxLength": 100 },
+        "province": { "type": "string", "maxLength": 100 },
+        "applicationStatus": {
+          "type": "string",
+          "enum": ["not_applied", "pending_review", "under_review", "verified", "rejected", "info_required"]
+        },
+        "applicantNotes": { "type": "string", "maxLength": 1000 },
+        "farmingSummary": { "type": "string", "maxLength": 800 },
+        "cropSummary": { "type": "string", "maxLength": 600 },
+        "requestedInfo": { "type": "string", "maxLength": 600 },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "reviewNotes": { "type": "string", "maxLength": 800 },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "applicantName", "applicationStatus", "submittedAt", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Compressed image asset uploaded by a user, kept separate to avoid bloating primary documents.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "kind": { "type": "string", "enum": ["avatar", "cover", "farm", "product", "delivery_proof", "community", "crop_check"] },
+        "mimeType": { "type": "string", "enum": ["image/jpeg", "image/webp", "image/png"] },
+        "dataUrl": { "type": "string", "maxLength": 350000 },
+        "caption": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "kind", "mimeType", "dataUrl", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Agricultural marketplace product listing.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "sellerName": { "type": "string", "maxLength": 120 },
+        "farmId": { "type": "string", "maxLength": 128 },
+        "farmName": { "type": "string", "maxLength": 140 },
+        "sellerVerified": { "type": "boolean" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "coconut",
+            "vegetables",
+            "fruits",
+            "rice_grains",
+            "root_crops",
+            "livestock",
+            "poultry_eggs",
+            "fish_seafood",
+            "herbs_spices",
+            "processed",
+            "seeds",
+            "other"
+          ]
+        },
+        "price": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 40 },
+        "customUnit": { "type": "string", "maxLength": 40 },
+        "availableQty": { "type": "number" },
+        "minOrderQty": { "type": "number" },
+        "municipality": { "type": "string", "maxLength": 100 },
+        "barangay": { "type": "string", "maxLength": 100 },
+        "province": { "type": "string", "maxLength": 100 },
+        "harvestStatus": {
+          "type": "string",
+          "enum": ["pre_harvest", "ready_to_harvest", "available_now"]
+        },
+        "harvestType": {
+          "type": "string",
+          "enum": ["pre_harvest", "ready_to_harvest", "available_now"]
+        },
+        "availabilityStatus": {
+          "type": "string",
+          "enum": ["confirmed", "estimated", "unavailable"]
+        },
+        "harvestDate": { "type": "string", "maxLength": 40 },
+        "condition": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["active", "draft", "paused", "archived", "sold_out"] },
+        "featured": { "type": "boolean" },
+        "isGroupListing": { "type": "boolean" },
+        "coopId": { "type": "string", "maxLength": 128 },
+        "mainImageId": { "type": "string", "maxLength": 128 },
+        "imageIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "title", "category", "price", "unit", "availableQty", "minOrderQty", "harvestStatus", "status", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Buyer-to-seller agricultural order transaction.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "maxLength": 40 },
+        "buyerId": { "type": "string", "maxLength": 128 },
+        "buyerName": { "type": "string", "maxLength": 120 },
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "sellerName": { "type": "string", "maxLength": 120 },
+        "riderId": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productTitle": { "type": "string", "maxLength": 140 },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 40 },
+        "unitPrice": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "commissionRate": { "type": "number" },
+        "commissionAmount": { "type": "number" },
+        "farmerProceeds": { "type": "number" },
+        "fulfillmentType": { "type": "string", "enum": ["delivery", "pickup"] },
+        "paymentMethod": { "type": "string", "enum": ["cod", "agreed_offline"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "pending_confirmation", "confirmed", "refunded"] },
+        "pickupMunicipality": { "type": "string", "maxLength": 100 },
+        "deliveryMunicipality": { "type": "string", "maxLength": 100 },
+        "deliveryBarangay": { "type": "string", "maxLength": 100 },
+        "deliveryAddress": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "disputeReason": { "type": "string", "maxLength": 800 },
+        "cancelReason": { "type": "string", "maxLength": 500 },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "preparing", "ready_for_pickup", "out_for_delivery", "completed", "cancelled", "disputed"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "buyerId", "sellerId", "productId", "productTitle", "quantity", "unitPrice", "subtotal", "deliveryFee", "totalAmount", "fulfillmentType", "paymentMethod", "paymentStatus", "status", "createdAt", "updatedAt"]
+    },
+    "CommissionRecord": {
+      "title": "CommissionRecord",
+      "description": "Immutable ledger entry for completed order platform commission (deterministic ID comm_{orderId}).",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderCode": { "type": "string", "maxLength": 40 },
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "buyerId": { "type": "string", "maxLength": 128 },
+        "grossAmount": { "type": "number" },
+        "commissionRate": { "type": "number" },
+        "commissionAmount": { "type": "number" },
+        "farmerProceeds": { "type": "number" },
+        "adjustmentAmount": { "type": "number" },
+        "adjustmentNote": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["recorded", "adjusted", "refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderCode", "sellerId", "buyerId", "grossAmount", "commissionRate", "commissionAmount", "farmerProceeds", "status", "createdAt", "updatedAt"]
+    },
+    "Delivery": {
+      "title": "Delivery",
+      "description": "Rider delivery task linked to an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderCode": { "type": "string", "maxLength": 40 },
+        "buyerId": { "type": "string", "maxLength": 128 },
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "riderId": { "type": "string", "maxLength": 128 },
+        "riderName": { "type": "string", "maxLength": 120 },
+        "pickupLocation": { "type": "string", "maxLength": 240 },
+        "destination": { "type": "string", "maxLength": 240 },
+        "fee": { "type": "number" },
+        "status": { "type": "string", "enum": ["open", "accepted", "picked_up", "delivered", "cancelled"] },
+        "proofMediaId": { "type": "string", "maxLength": 128 },
+        "proofNote": { "type": "string", "maxLength": 400 },
+        "gpsConsent": { "type": "boolean" },
+        "lastLat": { "type": "number" },
+        "lastLng": { "type": "number" },
+        "lastGpsAt": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderCode", "buyerId", "sellerId", "pickupLocation", "destination", "fee", "status", "createdAt", "updatedAt"]
+    },
+    "FarmPlan": {
+      "title": "FarmPlan",
+      "description": "Farmer crop calendar and intercropping plot plan.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "plotName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "crop": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "intercrop": { "type": "string", "maxLength": 120 },
+        "areaSqm": { "type": "number" },
+        "plantingDate": { "type": "string", "maxLength": 40 },
+        "expectedHarvestDate": { "type": "string", "maxLength": 40 },
+        "estimatedYieldKg": { "type": "number" },
+        "rotationNext": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["planned", "planted", "growing", "harvested"] },
+        "notes": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "plotName", "crop", "plantingDate", "expectedHarvestDate", "status", "createdAt", "updatedAt"]
+    },
+    "FarmExpense": {
+      "title": "FarmExpense",
+      "description": "Farm input, labor, or activity expense log.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["seeds", "fertilizer", "labor", "tools", "transport", "irrigation", "other"] },
+        "description": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "crop": { "type": "string", "maxLength": 100 },
+        "amount": { "type": "number" },
+        "entryDate": { "type": "string", "maxLength": 40 },
+        "entryType": { "type": "string", "enum": ["expense", "activity", "harvest_income"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "category", "description", "amount", "entryDate", "entryType", "createdAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Community feed discussion, farming tip, success story, or announcement.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorRole": { "type": "string", "maxLength": 40 },
+        "kind": { "type": "string", "enum": ["discussion", "tip", "story", "event", "announcement", "group_harvest"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 2500 },
+        "municipality": { "type": "string", "maxLength": 100 },
+        "eventDate": { "type": "string", "maxLength": 40 },
+        "imageMediaId": { "type": "string", "maxLength": 128 },
+        "flagged": { "type": "boolean" },
+        "flagReason": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "kind", "title", "body", "flagged", "createdAt", "updatedAt"]
+    },
+    "Cooperative": {
+      "title": "Cooperative",
+      "description": "Cooperative or agricultural organization profile.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "orgType": { "type": "string", "enum": ["cooperative", "association", "lgu_partner", "ngo"] },
+        "municipality": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "focusCrops": { "type": "array" },
+        "verificationStatus": { "type": "string", "enum": ["unverified", "pending", "verified", "rejected"] },
+        "memberCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "orgType", "municipality", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "CoopMember": {
+      "title": "CoopMember",
+      "description": "Membership application or approved member inside a cooperative subcollection.",
+      "type": "object",
+      "properties": {
+        "coopId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "memberName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 40 },
+        "note": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["coopId", "userId", "memberName", "status", "createdAt", "updatedAt"]
+    },
+    "SubscriptionRequest": {
+      "title": "SubscriptionRequest",
+      "description": "Pending or approved optional premium plan request (basic farmer access remains free).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "planId": { "type": "string", "enum": ["featured_farm", "premium_dashboard", "farm_business", "ag_ad"] },
+        "monthlyFee": { "type": "number" },
+        "note": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["requested", "approved", "active", "cancelled", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "planId", "monthlyFee", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification entry for orders, deliveries, verification, and community events.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "maxLength": 500 },
+        "kind": { "type": "string", "enum": ["order", "delivery", "verification", "community", "system"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "title", "message", "kind", "read", "createdAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Admin-configurable platform pricing, commission rate, and delivery fees.",
+      "type": "object",
+      "properties": {
+        "commissionRatePct": { "type": "number" },
+        "featuredFarmMonthly": { "type": "number" },
+        "premiumDashboardMonthly": { "type": "number" },
+        "farmBusinessMonthly": { "type": "number" },
+        "adPlacementMonthly": { "type": "number" },
+        "baseDeliveryFee": { "type": "number" },
+        "crossMunicipalityFee": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["commissionRatePct", "featuredFarmMonthly", "premiumDashboardMonthly", "farmBusinessMonthly", "adPlacementMonthly", "baseDeliveryFee", "crossMunicipalityFee", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserPrivate", "description": "Private PII and role documents per user." },
+    "/publicProfiles/{userId}": { "schema": "PublicProfile", "description": "Public farmer/buyer/rider/org storefronts." },
+    "/farms/{farmId}": { "schema": "FarmProfile", "description": "Digital farm profiles owned by farmers." },
+    "/farmerVerifications/{applicationId}": { "schema": "FarmerVerification", "description": "Manual farmer verification applications." },
+    "/admins/{userId}": { "schema": "UserPrivate", "description": "Admin privilege lookup records." },
+    "/media/{mediaId}": { "schema": "MediaAsset", "description": "Uploaded compressed images referenced by ID." },
+    "/products/{productId}": { "schema": "Product", "description": "Agricultural marketplace listings." },
+    "/orders/{orderId}": { "schema": "Order", "description": "Buyer-seller order transactions." },
+    "/commissions/{commissionId}": { "schema": "CommissionRecord", "description": "Completed order commission ledger." },
+    "/deliveries/{deliveryId}": { "schema": "Delivery", "description": "Rider delivery tasks." },
+    "/farmPlans/{planId}": { "schema": "FarmPlan", "description": "Farmer crop calendar and plot records." },
+    "/farmExpenses/{expenseId}": { "schema": "FarmExpense", "description": "Farm expense and activity logs." },
+    "/communityPosts/{postId}": { "schema": "CommunityPost", "description": "Community feed posts and events." },
+    "/cooperatives/{coopId}": { "schema": "Cooperative", "description": "Cooperative and organization profiles." },
+    "/cooperatives/{coopId}/members/{memberId}": { "schema": "CoopMember", "description": "Cooperative memberships." },
+    "/subscriptionRequests/{reqId}": { "schema": "SubscriptionRequest", "description": "Optional premium service requests." },
+    "/notifications/{notifId}": { "schema": "Notification", "description": "User notifications." },
+    "/settings/{settingId}": { "schema": "PlatformSettings", "description": "Admin-configurable platform pricing and fees." }
+  }
+}

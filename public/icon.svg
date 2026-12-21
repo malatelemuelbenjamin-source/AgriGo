@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="96" fill="#1B4D3E" />
+  <path
+    d="M256 392V232M256 232C256 154 316 112 384 112C384 190 342 232 256 232ZM256 276C256 212 206 168 128 168C128 242 174 276 256 276Z"
+    stroke="#FAFBF9"
+    stroke-width="26"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M148 392C184 366 220 356 256 356C292 356 328 366 364 392"
+    stroke="#D9A05B"
+    stroke-width="24"
+    stroke-linecap="round"
+  />
+</svg>
