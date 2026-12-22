@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, MapPin } from 'lucide-react';
-import { HERO_IMAGE, INTERCROPPING_IMAGE } from '../../lib/constants';
 import { PWAInstallButton } from '../ui/Primitives';
 import { usePrefersReducedMotion } from './MotionPrimitives';
 
@@ -37,7 +36,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   const isMobileParallax = typeof window !== 'undefined' && window.innerWidth < 768;
   const mediaShift = reduced ? 0 : scrollY * (isMobileParallax ? 0.12 : 0.24);
-  const floatShift = reduced ? 0 : scrollY * -0.08;
 
   return (
     <section className="relative overflow-hidden border-b border-[#E2EAE4] bg-gradient-to-br from-white via-[#F5FBF6] to-[#EAF5ED] py-12 sm:py-16 lg:py-20">
@@ -122,54 +120,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </p>
         </div>
 
-        {/* Right Clean Showcase Visual Column */}
+        {/* Right Clean Showcase Thumbnail Column */}
         <div className="relative lg:col-span-6">
           <div
             className="will-change-transform"
             style={
-              reduced ? undefined : { transform: `translate3d(0, ${(mediaShift * 0.25).toFixed(1)}px, 0)` }
+              reduced ? undefined : { transform: `translate3d(0, ${(mediaShift * 0.22).toFixed(1)}px, 0)` }
             }
           >
-            <div className="agrigo-hero-fade overflow-hidden rounded-3xl border border-[#E2EAE4] bg-white p-2.5 shadow-[0_26px_60px_-28px_rgba(20,83,45,0.24)]" style={{ animationDelay: '240ms' }}>
-              <div className="aspect-[16/11] w-full overflow-hidden rounded-2xl bg-[#ECFDF5]">
+            <div
+              className="agrigo-hero-fade overflow-hidden rounded-3xl border border-[#E2EAE4] bg-white p-2 shadow-[0_26px_60px_-28px_rgba(20,83,45,0.28)]"
+              style={{ animationDelay: '240ms' }}
+            >
+              <div className="aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#ECFDF5]">
                 <img
-                  src={HERO_IMAGE}
-                  alt="Filipino smallholder farmer inspecting freshly harvested coconuts with a tablet inside an intercropped plantation in Marinduque"
-                  referrerPolicy="no-referrer"
-                  className="agrigo-hero-media h-full w-full object-cover object-[center_28%]"
+                  src="/assets/aistudio/AgriGo__Smart_Farming_Adventure_bdb29899.png"
+                  alt="AgriGo — Smart Farming, Brighter Tomorrow! Training & Learning, Quizzes & Certificates, Climate Advisory, Farm Monitoring, and Farmer Community"
+                  className="agrigo-hero-media h-full w-full object-cover object-center"
                 />
-              </div>
-            </div>
-          </div>
-
-          {/* Compact Foreground Intercropping Feature Card */}
-          <div
-            className="mt-4 will-change-transform sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-5 sm:max-w-[270px] lg:-left-8"
-            style={
-              reduced ? undefined : { transform: `translate3d(0, ${(floatShift * 0.5).toFixed(1)}px, 0)` }
-            }
-          >
-            <div className="agrigo-hero-fade" style={{ animationDelay: '520ms' }}>
-              <div className="agrigo-float-gentle flex items-center gap-3 rounded-2xl border border-[#E2EAE4] bg-white p-3 shadow-[0_18px_40px_-18px_rgba(17,30,21,0.22)] sm:flex-col sm:items-stretch sm:gap-2.5">
-                <div className="h-16 w-20 shrink-0 overflow-hidden rounded-xl sm:aspect-[16/9] sm:h-auto sm:w-full">
-                  <img
-                    src={INTERCROPPING_IMAGE}
-                    alt="Diversified coconut intercropping beds in Marinduque"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
-                </div>
-                <div className="min-w-0 sm:px-0.5 sm:pb-0.5">
-                  <p className="text-[11px] font-semibold text-[#15803D]">
-                    Field Focus · Marinduque
-                  </p>
-                  <p className="mt-0.5 text-xs font-bold leading-snug text-[#111E15]">
-                    Grow More. Earn More. Connect More.
-                  </p>
-                  <p className="mt-0.5 hidden text-[11px] leading-relaxed text-[#4B5D51] sm:block">
-                    Built around coconut intercropping, direct market access, and transparent local trade.
-                  </p>
-                </div>
               </div>
             </div>
           </div>
