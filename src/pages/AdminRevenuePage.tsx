@@ -197,7 +197,7 @@ export const AdminRevenuePage: React.FC<{ onNavigate: (path: string) => void }> 
             Platform Revenue &amp; Monetization Console
           </h1>
           <p className="mt-1 text-sm text-[#4E5D53]">
-            Calculated strictly from live Firestore ledger records. Farmer gross sales and rider delivery earnings are tracked separately.
+            Based on recorded orders and payouts on AgriGo. Farmer sales and rider delivery earnings are tracked separately.
           </p>
         </div>
         <button

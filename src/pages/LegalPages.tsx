@@ -19,11 +19,11 @@ export const HelpCenterPage: React.FC<{ onNavigate: (path: string) => void }> = 
         },
         {
           q: 'Why is the Marketplace empty right now?',
-          a: 'AgriGo never populates fake products, fake farmer profiles, or fabricated transactions. Listings appear live once registered growers publish them.',
+          a: 'We only show products posted by real local growers. New listings appear as soon as farmers publish them.',
         },
         {
-          q: 'Can I install AgriGo on my Android or iPhone home screen?',
-          a: 'Yes. AgriGo is an installable Progressive Web App. Use the Install App button when supported or Add to Home Screen in Safari.',
+          q: 'Can I install AgriGo on my phone home screen?',
+          a: 'Yes. Tap Install App when your browser offers it, or use Add to Home Screen in Safari.',
         },
       ].map((item) => (
         <div key={item.q} className="rounded-xl border border-[#E0E5DC] bg-white p-5">
@@ -40,9 +40,9 @@ export const PrivacyPolicyPage: React.FC = () => (
   <div className="mx-auto max-w-3xl space-y-5 px-5 py-14 text-sm leading-relaxed text-[#4E5D53] sm:px-6">
     <h1 className="text-3xl font-semibold text-[#14532D]">Privacy Policy</h1>
     <p>
-      AgriGo separates private account information (email address, mobile number, and street
-      address) from public farm storefronts. Private contact details are restricted strictly to the
-      account owner and authorized administrators through Firestore security rules.
+      AgriGo keeps your private account details (email, mobile number, and street address) separate
+      from your public farm shop. Only you and authorized administrators can view private contact
+      details.
     </p>
     <p>
       Role assignments prevent users from granting themselves administrator privileges. Media
@@ -81,9 +81,9 @@ export const TermsPage: React.FC = () => (
       card charges.
     </p>
     <p>
-      AgriGo does not guarantee harvest yields, market prices, assistance approvals, or business
-      profits, and does not claim official government partnership, endorsement, or integration
-      without formal documented authorization.
+      AgriGo does not guarantee harvest yields, market prices, assistance approvals, or profits. We
+      are an independent platform and are not affiliated with any government agency unless formally
+      authorized in writing.
     </p>
     <p>
       Abusive content, misleading verification claims, or unsafe agricultural instructions may be

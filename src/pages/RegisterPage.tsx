@@ -52,11 +52,11 @@ export const RegisterPage: React.FC<{
           AgriGo
         </div>
         <h1 className="mt-5 text-2xl font-semibold text-[#142119] sm:text-3xl">
-          Join the AgriGo ecosystem
+          Create your AgriGo account
         </h1>
         <p className="mt-2 text-sm text-[#4E5D53]">
-          Select your role below, then continue with Google to verify your identity and set up your
-          municipality and barangay. Administrator access cannot be self-assigned.
+          Pick how you plan to use AgriGo, then continue with Google to choose your town and
+          barangay. Administrator accounts are assigned separately by our team.
         </p>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2">

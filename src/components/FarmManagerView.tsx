@@ -344,7 +344,7 @@ export const FarmManagerView: React.FC<Props> = ({ onSignIn, onNavigate }) => {
                   <div>
                     <p className="text-xs text-[#14532D]">My Farm Profile Summary</p>
                     <h2 className="mt-0.5 text-xl font-semibold text-[#142119]">
-                      {farm?.farmName || publicProfile?.farmName || 'Unnamed Farm — update in Farm Profile'}
+                      {farm?.farmName || publicProfile?.farmName || 'Unnamed Farm (update in Farm Profile)'}
                     </h2>
                     <p className="mt-1 text-xs text-[#4E5D53]">
                       {[farm?.barangay || publicProfile?.barangay, farm?.municipality || publicProfile?.municipality, farm?.province || publicProfile?.province || 'Marinduque']
@@ -523,7 +523,7 @@ export const FarmManagerView: React.FC<Props> = ({ onSignIn, onNavigate }) => {
                 <div>
                   <h2 className="text-lg font-semibold text-[#142119]">Printable Farm Operations Report</h2>
                   <p className="text-xs text-[#4E5D53]">
-                    Generated from live Firestore records on {formatDate(new Date().toISOString().slice(0, 10))}.
+                    Report generated on {formatDate(new Date().toISOString().slice(0, 10))} from your saved farm records.
                   </p>
                 </div>
                 <button

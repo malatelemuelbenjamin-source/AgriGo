@@ -145,12 +145,12 @@ export const HomePage: React.FC<{
             {
               label: 'Registered farmers',
               value: stats.farmers,
-              sub: 'Live Firestore directory',
+              sub: 'Local growers on AgriGo',
             },
             {
               label: 'Active listings',
               value: stats.products,
-              sub: 'Real farm inventory',
+              sub: 'Posted straight by farms',
             },
             {
               label: 'Cooperatives & orgs',
@@ -224,7 +224,7 @@ export const HomePage: React.FC<{
               <SectionHeader
                 kicker="Just Harvested"
                 title="Fresh on the market"
-                description="Newest direct-from-farm listings synced live from registered growers—zero middleman markups."
+                description="New harvests posted straight by local growers, sold at farm-gate prices."
                 action={
                   <div className="flex items-center gap-4">
                     <button
@@ -251,8 +251,8 @@ export const HomePage: React.FC<{
                 <LoadingState label="Loading fresh produce..." cards={3} />
               ) : products.length === 0 ? (
                 <EmptyState
-                  title="No fresh listings published yet"
-                  description="As farmers list harvests on AgriGo, the freshest produce appears right here automatically."
+                  title="No harvests posted just yet"
+                  description="Fresh produce will show up here as soon as local farmers list their harvests."
                   actionLabel="Open Marketplace"
                   onAction={() => onNavigate('/marketplace')}
                 />
@@ -277,7 +277,7 @@ export const HomePage: React.FC<{
               <SectionHeader
                 kicker="Verified & Featured"
                 title="Featured sellers"
-                description="Featured and verified local farms, sellers, and cooperatives directly on AgriGo."
+                description="Meet verified local farms, growers, and cooperatives selling on AgriGo."
                 action={
                   <button
                     type="button"
@@ -295,8 +295,8 @@ export const HomePage: React.FC<{
                 <LoadingState label="Loading featured sellers..." cards={3} />
               ) : farmers.length === 0 ? (
                 <EmptyState
-                  title="No featured sellers registered yet"
-                  description="Once local farmers and cooperatives create storefronts on AgriGo, featured sellers appear here automatically."
+                  title="No featured sellers yet"
+                  description="Featured farms and cooperatives will appear here once growers set up their shops."
                   actionLabel="Register Your Farm"
                   onAction={() => onNavigate('/register')}
                 />
@@ -323,9 +323,9 @@ export const HomePage: React.FC<{
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
           <Reveal>
             <SectionHeader
-              kicker="Interactive Ecosystem"
-              title="Six participants. One connected network."
-              description="Hover or tap any participant to see how AgriGo links farms, buyers, cooperatives, organizations, delivery riders, and public institutions."
+              kicker="How we connect"
+              title="Six groups. One local network."
+              description="Tap any role to see how AgriGo brings together farms, buyers, cooperatives, organizations, riders, and local offices."
             />
           </Reveal>
           <Reveal variant="scale" delay={120} className="mt-12">
@@ -339,9 +339,9 @@ export const HomePage: React.FC<{
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
           <Reveal>
             <SectionHeader
-              kicker="Platform Capabilities"
-              title="Built for every stage of Philippine farming"
-              description="Practical digital tools designed for real rural workflows—combining marketplace access, farm records, AI assistance, and local coordination."
+              kicker="What you can do"
+              title="Everyday tools for local farming"
+              description="Sell your harvest, keep simple farm records, ask crop questions, and coordinate deliveries without leaving your phone."
             />
           </Reveal>
 
@@ -394,11 +394,11 @@ export const HomePage: React.FC<{
                       <span>AI Agricultural Assistant</span>
                     </div>
                     <h3 className="mt-3 text-2xl font-bold leading-snug text-white">
-                      Practical guidance, grounded in knowledge
+                      Helpful answers in Filipino or English
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#DCFCE7]">
-                      Ask in Filipino or English about crop suitability, coconut care, or leaf
-                      symptoms and attach field photos for preliminary observations.
+                      Ask about coconut care, companion crops, or leaf issues. You can even attach a
+                      field photo for a quick first look.
                     </p>
                   </div>
                   <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#FCD34D]">
@@ -443,8 +443,7 @@ export const HomePage: React.FC<{
                   Agricultural Marketplace
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#4B5D51]">
-                  Direct storefronts with server-verified stock reservation, transparent pricing, and
-                  real harvest windows.
+                  Direct farm shops with live stock counts, clear prices, and real harvest dates.
                 </p>
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-semibold text-[#15803D]">
                   Shop fresh harvests <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
@@ -465,8 +464,8 @@ export const HomePage: React.FC<{
                   Delivery &amp; Logistics
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#4B5D51]">
-                  Verified local riders, clear municipality fees, pickup confirmation, and
-                  consent-based route tracking.
+                  Local riders, clear town-to-town delivery rates, pickup confirmation, and
+                  optional live location sharing.
                 </p>
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-semibold text-[#15803D]">
                   Explore logistics <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
@@ -548,8 +547,8 @@ export const HomePage: React.FC<{
               Stronger together across every barangay.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#DCFCE7]">
-              Join farmer discussions, cooperative directories, training events, and an independent
-              government-facing information portal with strict privacy protections.
+              Swap field tips with neighbors, find local cooperatives, check upcoming trainings,
+              and read public advisories in one place.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <button
@@ -569,8 +568,7 @@ export const HomePage: React.FC<{
               </button>
             </div>
             <p className="mt-5 text-[11px] text-[#BBF7D0]">
-              AgriGo is an independent platform and does not claim official government endorsement
-              without formal authorization.
+              AgriGo is an independent community platform, not an official government agency.
             </p>
           </Reveal>
 

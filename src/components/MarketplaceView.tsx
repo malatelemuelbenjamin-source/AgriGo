@@ -429,7 +429,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
       ) : filtered.length === 0 ? (
         <EmptyState
           title="No matching listings yet"
-          description="Try clearing a filter, or publish the first real listing in this category. AgriGo never shows fabricated demo inventory."
+          description="Try clearing a filter, or add the first listing in this category."
           actionLabel="Add Product Listing"
           onAction={openCreateForm}
         />

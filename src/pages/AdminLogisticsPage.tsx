@@ -738,8 +738,7 @@ export const AdminLogisticsPage: React.FC<{
           <div>
             <h2 className="text-lg font-semibold text-[#142119]">Delivery Fee Configuration</h2>
             <p className="text-xs text-[#4E5D53]">
-              Configured platform delivery rates — not official government transport tariffs. Applied
-              authoritatively during server checkout.
+              Platform delivery rates applied at checkout. These are set by AgriGo, not official government transport tariffs.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-xs">

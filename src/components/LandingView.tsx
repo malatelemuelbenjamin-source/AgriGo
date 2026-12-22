@@ -91,15 +91,15 @@ export const LandingView: React.FC<LandingViewProps> = ({ isSignedIn, onEnterApp
         <div className="grid items-stretch gap-10 lg:grid-cols-12">
           <div className="flex flex-col justify-center lg:col-span-6">
             <p className="text-xs font-medium tracking-wide text-[#14532D]">
-              Marinduque, Philippines · Direct Agricultural Ecosystem
+              Marinduque, Philippines · Direct farm marketplace
             </p>
             <h1 className="mt-4 max-w-xl text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-[#142119] sm:text-5xl lg:text-[3.5rem]">
               Grow More. Earn More. Connect More.
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-[#4E5D53]">
               AgriGo connects local farmers, buyers, cooperatives, and delivery riders in one
-              direct marketplace—paired with crop diversification guides, farm planning tools,
-              and a bilingual agricultural learning assistant.
+              direct marketplace, with practical planting guides, farm planning tools, and a
+              Filipino/English farm assistant.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <button
@@ -307,8 +307,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ isSignedIn, onEnterApp
           {localFarmers.length === 0 ? (
             <div className="mt-8 rounded-xl border border-[#E0E5DC] bg-[#FAFAF5] p-8">
               <p className="text-sm text-[#4E5D53]">
-                Be among the first farmers in Marinduque to create a digital farm profile on AgriGo.
-                No placeholder or fabricated farm profiles are displayed.
+                Be among the first farmers in Marinduque to open a farm profile on AgriGo.
               </p>
               <button
                 type="button"
@@ -373,9 +372,8 @@ export const LandingView: React.FC<LandingViewProps> = ({ isSignedIn, onEnterApp
               Crop diversification and multi-cropping guides
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#4E5D53]">
-              Explore practical educational notes on growing kamote, ube, cassava, banana, ginger,
-              and vegetables between mature coconut rows—plus cost-planning calculators designed
-              around real local conditions.
+              Practical guides for growing kamote, ube, cassava, banana, ginger, and vegetables
+              between mature coconut rows, along with simple cost calculators built for local farms.
             </p>
             <ul className="mt-5 space-y-2.5 border-t border-[#E0E5DC] pt-5 text-sm text-[#142119]">
               {COCONUT_AND_FARM_GUIDES.slice(0, 3).map((guide) => (

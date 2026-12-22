@@ -298,8 +298,8 @@ export const MarketplacePage: React.FC<{
               Fresh From Our Farms, Straight to You.
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-[#4B5D51] sm:text-base">
-              Discover agricultural products from local Filipino farmers and support their growing
-              businesses. Browse real published harvests and connect directly with growers.
+              Buy straight from local growers and support farms across Marinduque. Every listing
+              is posted directly by the farmer or cooperative selling it.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <button

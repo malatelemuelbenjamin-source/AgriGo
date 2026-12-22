@@ -31,8 +31,8 @@ export const Footer: React.FC<{ onNavigate: (path: string) => void }> = ({ onNav
             AgriGo
           </a>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#4B5D51]">
-            Technology for farmers. Opportunities for communities. Growth for Philippine
-            agriculture—starting in Marinduque.
+            Practical tools for farmers, fair access for buyers, and stronger local harvests
+            starting in Marinduque.
           </p>
           <p className="mt-4 text-xs font-medium text-[#15803D]">
             Grow More. Earn More. Connect More.
@@ -54,7 +54,7 @@ export const Footer: React.FC<{ onNavigate: (path: string) => void }> = ({ onNav
         </div>
 
         <div className="lg:col-span-3">
-          <h3 className="text-xs font-semibold text-[#111E15]">Ecosystem & Portals</h3>
+          <h3 className="text-xs font-semibold text-[#111E15]">Community & Portals</h3>
           <ul className="mt-3.5 space-y-2.5">
             <li>{link('/community', 'Farmer Community')}</li>
             <li>{link('/organizations', 'Cooperatives & Orgs')}</li>
@@ -80,7 +80,7 @@ export const Footer: React.FC<{ onNavigate: (path: string) => void }> = ({ onNav
         <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-2 px-5 py-5 text-xs text-[#64766A] sm:flex-row sm:items-center sm:px-6">
           <span>© {new Date().getFullYear()} AgriGo · Marinduque, Philippines.</span>
           <span>
-            Independent agricultural platform. Not affiliated with any government agency without formal authorization.
+            Independent platform. Not an official government website or agency.
           </span>
         </div>
       </div>

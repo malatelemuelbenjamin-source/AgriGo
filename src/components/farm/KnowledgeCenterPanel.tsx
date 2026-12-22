@@ -86,7 +86,7 @@ export const KnowledgeCenterPanel: React.FC<Props> = ({
             Coconut Farming Education Center
           </h2>
           <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#4E5D53]">
-            Step-by-step guides in English and Filipino covering seedling selection, spacing, nutrition, intercropping, safe pest awareness, harvesting, and farm business planning—with quizzes and printable summaries.
+            Step-by-step guides in English and Filipino on seedling care, spacing, intercropping, pest monitoring, harvesting, and farm planning, complete with short quizzes and printable notes.
           </p>
         </div>
         <button

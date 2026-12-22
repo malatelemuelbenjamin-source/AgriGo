@@ -454,12 +454,12 @@ export const DashboardView: React.FC<{
         <div className="rounded-2xl border border-[#E0E5DC] bg-white p-6 lg:col-span-8">
           <h2 className="text-lg font-semibold text-[#142119]">Completed sales &amp; net proceeds</h2>
           <p className="mt-1 text-xs text-[#4E5D53]">
-            Derived strictly from confirmed completed orders in Firestore. No simulated data.
+            Totals from your completed orders only.
           </p>
           {chartData.length === 0 ? (
             <div className="mt-6 rounded-xl bg-[#FAFAF5] px-6 py-10 text-center text-sm text-[#4E5D53]">
-              No completed sales yet. Complete your farm profile and list a product to start
-              tracking real sales here.
+              No completed sales yet. Once you list produce and complete an order, your totals will
+              show up here.
             </div>
           ) : (
             <div className="mt-6 h-64 w-full">

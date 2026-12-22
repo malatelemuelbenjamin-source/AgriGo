@@ -76,7 +76,7 @@ export const CartPage: React.FC<{
                   ? 'Currently sold out.'
                   : 'This listing is currently unavailable.'
                 : notConfirmedStock
-                ? 'Upcoming harvest — not confirmed stock for checkout. Use Send Inquiry instead.'
+                ? 'Upcoming harvest. Not available for checkout yet. Send an inquiry instead.'
                 : selfListing
                 ? 'You cannot purchase your own farm listing.'
                 : undefined,

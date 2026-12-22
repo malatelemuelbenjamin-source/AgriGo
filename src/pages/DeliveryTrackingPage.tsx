@@ -410,17 +410,15 @@ export const DeliveryTrackingPage: React.FC<{
                 )}
               </div>
               <p className="text-[11px] text-[#4E5D53]">
-                Only the latest consented pin recorded while the rider was online and assigned to
-                this delivery is shown. No simulated movement is displayed.
+                Shows the latest location shared by the rider while assigned to this delivery.
               </p>
             </div>
           ) : (
             <div className="rounded-xl border border-[#E0E5DC] bg-[#FAFAF5] p-4 text-xs leading-relaxed text-[#4E5D53]">
-              <p className="font-semibold text-[#142119]">Status-based tracking active</p>
+              <p className="font-semibold text-[#142119]">Status updates active</p>
               <p className="mt-1">
-                The rider has not shared a live consented GPS pin for this delivery. AgriGo never
-                fabricates map coordinates or offline positions; rely on the verified status
-                timeline and proof photos below.
+                No live pin has been shared for this delivery yet. Follow the status timeline and
+                proof photos below for updates.
               </p>
             </div>
           )}

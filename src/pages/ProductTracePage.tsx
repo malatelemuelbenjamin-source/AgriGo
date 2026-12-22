@@ -165,8 +165,8 @@ export const ProductTracePage: React.FC<{
       step: '04',
       title: 'Direct Farm-to-Buyer Fulfillment',
       icon: Truck,
-      summary: 'Zero Intermediary Markup',
-      detail: 'Fulfilled directly via local AgriGo rider delivery or farm pickup.',
+      summary: 'Direct from the Farm',
+      detail: 'Ordered directly from the grower for farm pickup or local rider delivery.',
     },
   ];
 
@@ -271,7 +271,7 @@ export const ProductTracePage: React.FC<{
             {/* Footer Actions */}
             <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2EAE4] pt-6 print:hidden">
               <p className="text-xs text-[#64766A]">
-                Verify this listing programmatically via{' '}
+                View this record as JSON via{' '}
                 <code className="rounded bg-[#F0F6F1] px-1.5 py-0.5 font-mono text-[11px] text-[#15803D]">
                   GET /api/public/v1/trace/{product.id}
                 </code>

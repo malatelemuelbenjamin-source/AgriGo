@@ -358,7 +358,7 @@ export const AssistantView: React.FC<{
             AgriGo AI Agricultural Assistant
           </h1>
           <p className="mt-1 text-sm text-[#4E5D53]">
-            Powered by Google Gemini ({status?.model || 'gemini-helium'}). Educational guidance grounded in approved AgriGo references and your private farm records.
+            Ask in Filipino or English using AgriGo farming guides and your saved farm notes.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -413,8 +413,8 @@ export const AssistantView: React.FC<{
       {/* Safety Notice */}
       <div className="rounded-xl border border-[#EAB308]/40 bg-[#FEFCE8]/70 px-4 py-2.5 text-xs text-[#713F12]">
         {language === 'fil'
-          ? 'Paalala sa Kaligtasan: Ang mga sagot ay gabay at tantiyang pang-edukasyon lamang — hindi kumpirmadong diagnosis, garantiya ng kita, o reseta ng delikadong kemikal. Kumunsulta sa agricultural technician o MAO para sa malubhang problema sa pananim.'
-          : 'Safety Notice: Responses are educational estimates only — not guaranteed yields, live market/weather feeds, confirmed disease diagnoses, or unsafe pesticide instructions. Consult your Municipal Agriculture Office (MAO) for severe crop issues.'}
+          ? 'Paalala: Gabay at tantiya lamang ang mga sagot dito. Hindi ito opisyal na diagnosis o garantiya ng ani at kita. Para sa malubhang sakit o peste, kumunsulta sa inyong Municipal Agriculture Office (MAO).'
+          : 'Note: Answers here are general farming tips and estimates, not guaranteed yields, live market feeds, or official diagnoses. For severe crop issues, please consult your Municipal Agriculture Office (MAO).'}
       </div>
 
       {/* Quick Action Cards / Tabs */}
@@ -766,7 +766,7 @@ export const AssistantView: React.FC<{
               {loading ? 'Analyzing plans...' : 'Generate Multi-Cropping Ideas'}
             </button>
           </div>
-          <ResultCard result={specialResult} loading={loading} emptyText="Generate coconut-based intercropping, rotation, and diversification suggestions grounded in your saved Phase 5 plans." />
+          <ResultCard result={specialResult} loading={loading} emptyText="Get intercropping and crop rotation ideas based on your saved farm plans." />
         </div>
       )}
 

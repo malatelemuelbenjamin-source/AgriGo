@@ -285,9 +285,9 @@ export const ProfitCalculatorPanel: React.FC<Props> = ({
           </dl>
 
           <p className="rounded-lg border border-[#EAB308]/40 bg-[#FEFCE8] p-3 text-xs leading-relaxed text-[#713F12]">
-            Planning disclaimer: Projections are estimates based strictly on the figures you enter.
-            Weather, typhoons, pests, soil fertility, spoilage, and market price shifts affect real
-            outcomes—AgriGo never guarantees yield, revenue, or profit.
+            Planning note: These figures are rough estimates based on what you enter. Weather,
+            pests, soil, spoilage, and market swings affect actual results, so yield and profit are
+            never guaranteed.
           </p>
         </div>
       </div>

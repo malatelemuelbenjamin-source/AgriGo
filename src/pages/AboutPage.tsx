@@ -15,14 +15,14 @@ export const AboutPage: React.FC<{ onNavigate: (path: string) => void }> = ({ on
           Grow More. Earn More. Connect More.
         </h1>
         <p className="mt-5 text-sm leading-relaxed text-[#4B5D51] sm:text-base">
-          AgriGo is an agricultural technology ecosystem launching in Marinduque, Philippines with
-          the long-term vision of connecting rural growers and buyers nationwide. We focus on
-          practical, mobile-friendly tools that strengthen direct market access, crop
-          diversification, and agricultural entrepreneurship.
+          AgriGo started in Marinduque with a straightforward goal: help local growers sell
+          directly to buyers, keep simple farm records, and build lasting ties with nearby
+          cooperatives. Every tool is made to work easily on a phone, right from the field or the
+          public market.
         </p>
         <p className="mt-3 text-sm leading-relaxed text-[#4B5D51]">
-          We operate transparently: no fabricated farmers, no fake sales statistics, and no
-          unverified government affiliation claims. Basic farmer registration remains free.
+          What you see here comes straight from real people using the app. Basic farmer accounts
+          are free, and we operate independently from any government agency.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <PrimaryButton onClick={() => onNavigate('/register')}>Join AgriGo</PrimaryButton>
@@ -45,9 +45,9 @@ export const AboutPage: React.FC<{ onNavigate: (path: string) => void }> = ({ on
     <div className="border-t border-[#E2EAE4] pt-14">
       <Reveal>
         <SectionHeader
-          kicker="Ecosystem participation"
-          title="Roles across the ecosystem"
-          description="Every role has clear responsibilities and data boundaries enforced across the platform."
+          kicker="How it works"
+          title="Who uses AgriGo"
+          description="Each account type gets the tools it needs, with clear privacy between personal records and public listings."
         />
       </Reveal>
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -64,7 +64,7 @@ export const AboutPage: React.FC<{ onNavigate: (path: string) => void }> = ({ on
           <FeatureCard
             step={`0${Object.keys(ROLE_META).length + 1}`}
             title="Administrator"
-            description="Protected platform governance role for manual verification review, policy enforcement, and ecosystem configuration. Cannot be self-assigned."
+            description="Reviews verification requests, helps resolve disputes, and keeps community guidelines fair. Assigned privately by the platform team."
           />
         </Reveal>
       </div>

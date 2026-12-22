@@ -57,7 +57,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             style={{ animationDelay: '100ms' }}
           >
             <MapPin className="h-3.5 w-3.5 shrink-0" />
-            Marinduque, Philippines · Built for nationwide growth
+            Marinduque, Philippines · Starting local, growing nationwide
           </p>
 
           <h1 className="mt-4 font-display text-[2.25rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#111E15] sm:text-5xl lg:text-[3.4rem]">
@@ -85,8 +85,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="agrigo-hero-fade mt-5 max-w-lg text-base leading-relaxed text-[#4B5D51] sm:text-[1.05rem]"
             style={{ animationDelay: '480ms' }}
           >
-            Connecting farmers, buyers, cooperatives and agricultural communities through one
-            intelligent agricultural ecosystem.
+            A practical space where local farmers sell straight to buyers, track their plots, and
+            connect with cooperatives across the island.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -116,7 +116,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="agrigo-hero-fade mt-6 text-xs text-[#64766A]"
             style={{ animationDelay: '820ms' }}
           >
-            Free farmer registration · Direct farm-to-buyer commerce · Mobile-first PWA
+            Free for farmers · Direct farm-to-buyer orders · Works on your phone
           </p>
         </div>
 
@@ -135,7 +135,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div className="aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#ECFDF5]">
                 <img
                   src="/assets/aistudio/AgriGo__Smart_Farming_Adventure_bdb29899.png"
-                  alt="AgriGo — Smart Farming, Brighter Tomorrow! Training & Learning, Quizzes & Certificates, Climate Advisory, Farm Monitoring, and Farmer Community"
+                  alt="AgriGo Smart Farming: learning guides, quizzes, weather tips, farm tracking, and farmer community"
                   className="agrigo-hero-media h-full w-full object-cover object-center"
                 />
               </div>

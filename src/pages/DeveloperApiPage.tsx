@@ -25,8 +25,8 @@ const ENDPOINTS: ApiEndpointDoc[] = [
     method: 'GET',
     path: '/api/public/v1/overview',
     sampleUrl: '/api/public/v1/overview',
-    title: 'Ecosystem Overview',
-    desc: 'Returns live counts of active listings, ready-now produce, registered/verified farmers, cooperatives, and active municipalities.',
+    title: 'Platform Overview',
+    desc: 'Returns current counts of active listings, ready-now produce, registered and verified farmers, cooperatives, and active towns.',
   },
   {
     id: 'prices',
@@ -52,7 +52,7 @@ const ENDPOINTS: ApiEndpointDoc[] = [
     path: '/api/public/v1/farms',
     sampleUrl: '/api/public/v1/farms?limit=10',
     title: 'Public Farms Directory',
-    desc: 'Returns non-PII profiles of registered farmers, sellers, and cooperatives including primary crops and farming methods.',
+    desc: 'Returns public profiles of registered farmers, sellers, and cooperatives, including primary crops and farming methods.',
     params: 'municipality, verified=true, limit',
   },
   {
@@ -138,8 +138,8 @@ export const DeveloperApiPage: React.FC<{ onNavigate: (path: string) => void }> 
               Developer API
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-[#4B5D51] sm:text-base">
-              Read-only REST endpoints powering live market price tracking, public farm directories,
-              and farm-to-table product traceability across the AgriGo ecosystem.
+              Read-only REST endpoints for current market prices, public farm profiles, and
+              product origin records on AgriGo.
             </p>
           </div>
 
@@ -147,18 +147,18 @@ export const DeveloperApiPage: React.FC<{ onNavigate: (path: string) => void }> 
             {[
               {
                 icon: ShieldCheck,
-                title: 'Zero Private Data',
-                desc: 'Strictly PII-free public records. Emails, phones, and private addresses are never exposed.',
+                title: 'Public Records Only',
+                desc: 'Emails, phone numbers, and private addresses are excluded from every response.',
               },
               {
                 icon: Zap,
-                title: 'Rate-Limited & Cached',
-                desc: '60 requests/min per IP with short edge caching to protect farm marketplace performance.',
+                title: 'Fast & Rate-Limited',
+                desc: 'Up to 60 requests per minute per IP, with brief caching to keep the marketplace responsive.',
               },
               {
                 icon: Terminal,
-                title: 'Live JSON Responses',
-                desc: 'No API key required for public v1 read endpoints. Try every endpoint live below.',
+                title: 'Open JSON Endpoints',
+                desc: 'No API key required for v1 read routes. Test any endpoint directly below.',
               },
             ].map((item) => (
               <div

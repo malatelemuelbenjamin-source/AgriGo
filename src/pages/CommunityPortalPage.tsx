@@ -516,7 +516,7 @@ export const CommunityPortalPage: React.FC<{ onNavigate: (path: string) => void 
         <ul className="space-y-2 text-xs leading-relaxed text-[#4E5D53]">
           <li>1. Keep discussions respectful, practical, and focused on farming, cooperatives, and local agribusiness.</li>
           <li>2. Do not post misleading agricultural claims, banned chemical dosages, or impersonate government agencies.</li>
-          <li>3. Protect member privacy — never share private phone numbers or addresses publicly without consent.</li>
+          <li>3. Respect member privacy: never post someone else’s phone number or home address without permission.</li>
           <li>4. AI-generated suggestions are educational only and must not be shared as official government advisories.</li>
         </ul>
       </Modal>

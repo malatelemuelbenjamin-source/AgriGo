@@ -333,7 +333,7 @@ export const CheckoutPage: React.FC<{
               </h2>
               {confirmation.deduplicated && (
                 <p className="mt-1 text-xs text-[#795548]">
-                  Duplicate submission prevented safely—showing your existing confirmation.
+                  We already received this order, so here is your existing confirmation.
                 </p>
               )}
             </div>
@@ -742,7 +742,7 @@ export const CheckoutPage: React.FC<{
               )}
               <p className="text-[11px] text-[#4E5D53]">
                 {feeDisclaimer ||
-                  'Final totals are recalculated authoritatively on the server from live Firestore product records and delivery rules.'}
+                  'Final totals are confirmed using current product prices and delivery rates when you place your order.'}
               </p>
             </div>
           </aside>

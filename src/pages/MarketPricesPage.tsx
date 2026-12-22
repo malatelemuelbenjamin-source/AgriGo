@@ -207,9 +207,8 @@ export const MarketPricesPage: React.FC<{
                 Real-Time Market Prices
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-[#4B5D51] sm:text-base">
-                Transparent farm-gate prices across Marinduque calculated directly from live
-                farmer listings on AgriGo—no middlemen, no hidden markups, and no estimated filler
-                data.
+                Compare current farm-gate prices across Marinduque based directly on what local
+                farmers are listing on AgriGo today.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -314,8 +313,8 @@ export const MarketPricesPage: React.FC<{
 
         {!loading && !error && rows.length === 0 && (
           <EmptyState
-            title="No matching market listings yet"
-            description="As farmers publish produce on AgriGo, their live prices automatically appear here with zero middleman markups or placeholder figures."
+            title="No matching listings yet"
+            description="Prices will appear here automatically once local growers post produce in this category or town."
             actionLabel="Explore Marketplace"
             onAction={() => onNavigate('/marketplace')}
           />
@@ -381,8 +380,8 @@ export const MarketPricesPage: React.FC<{
                   Live Produce Price Index
                 </h2>
                 <p className="mt-0.5 text-xs text-[#64766A]">
-                  Showing {rows.length} produce group{rows.length === 1 ? '' : 's'} aggregated from{' '}
-                  {filteredProducts.length} real farmer listing{filteredProducts.length === 1 ? '' : 's'}.
+                  Showing {rows.length} produce group{rows.length === 1 ? '' : 's'} from{' '}
+                  {filteredProducts.length} active listing{filteredProducts.length === 1 ? '' : 's'}.
                 </p>
               </div>
               <div className="overflow-x-auto">

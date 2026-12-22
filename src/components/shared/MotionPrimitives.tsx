@@ -316,7 +316,7 @@ const ECOSYSTEM_NODES: EcosystemParticipant[] = [
     icon: Landmark,
     cx: 260,
     cy: 428,
-    note: 'AgriGo operates independently and never claims official government endorsement without documented authorization.',
+    note: 'AgriGo is independent and not an official government agency unless formally authorized.',
   },
   {
     id: 'riders',

@@ -224,7 +224,7 @@ export const GovernmentPortalPage: React.FC<{
         <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
         <p>
           {pub?.disclaimer ||
-            'This is an AgriGo government-facing information and coordination portal. AgriGo does not claim official partnership, endorsement, or live integration with any government agency without documented authorization.'}
+            'This is an independent public information board hosted on AgriGo. We are not an official government portal unless formally authorized by the participating office.'}
         </p>
       </div>
 

@@ -56,9 +56,8 @@ export const ContactPage: React.FC<{ onNavigate: (path: string) => void }> = ({ 
         We are here to help
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-[#4E5D53]">
-        Reach the AgriGo support team for account setup, farm profile verification questions,
-        cooperative onboarding, or technical feedback. Initial service coverage: Marinduque,
-        Philippines.
+        Need help setting up your account, verifying a farm, or onboarding a cooperative? Send us a
+        note below. We currently serve farmers and buyers across Marinduque.
       </p>
 
       <div className="mt-8 rounded-2xl border border-[#E0E5DC] bg-white p-6 sm:p-8">

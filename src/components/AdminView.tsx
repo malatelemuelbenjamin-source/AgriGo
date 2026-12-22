@@ -232,8 +232,7 @@ export const AdminView: React.FC<{
             Administrator Console
           </h1>
           <p className="mt-1 text-sm text-[#4E5D53]">
-            Manual farmer verification review, configurable pricing &amp; delivery fees, moderation,
-            and live ecosystem status.
+            Farmer verification reviews, pricing and delivery rates, moderation, and platform status.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -330,18 +329,18 @@ export const AdminView: React.FC<{
         <div className="mt-3 flex flex-wrap gap-6 text-xs text-[#4E5D53]">
           <span>Server API: <strong className="text-[#142119]">{healthInfo?.ok ? 'Reachable' : 'Checking'}</strong></span>
           <span>AI Assistant Key: <strong className="text-[#142119]">{healthInfo?.aiConfigured ? 'Configured' : 'Not configured'}</strong></span>
-          <span>Firestore Security Rules: <strong className="text-[#14532D]">Deployed</strong></span>
+          <span>Access Rules: <strong className="text-[#14532D]">Active</strong></span>
         </div>
       </div>
 
-      {/* Real Orders & Transactions Audit Report */}
+      {/* Orders & Transactions Summary */}
       <div className="rounded-2xl border border-[#E0E5DC] bg-white p-6 space-y-4">
         <div>
           <h2 className="text-lg font-semibold text-[#142119]">
             Orders, Disputes &amp; Transaction Summary
           </h2>
           <p className="text-xs text-[#4E5D53]">
-            Computed strictly from live stored Firestore orders—no fabricated transaction figures.
+            Pulled directly from current orders on AgriGo.
           </p>
         </div>
         <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
