@@ -434,7 +434,7 @@ export const EcosystemExplorer: React.FC<{
           <div
             className="pointer-events-none absolute top-1/2 left-1/2 flex h-[86px] w-[86px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-2xl border border-[#15803D]/20 bg-[#15803D] text-white shadow-[0_14px_30px_-10px_rgba(21,128,61,0.5)] sm:h-[96px] sm:w-[96px]"
           >
-            <AgriGoLogo className="h-8 w-8" />
+            <AgriGoLogo className="h-10 w-10" />
             <span className="mt-1 font-display text-xs font-bold tracking-tight">AgriGo</span>
           </div>
 

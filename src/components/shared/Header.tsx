@@ -174,7 +174,7 @@ export const MobileNavigation: React.FC<{
       >
         <div className="flex items-center justify-between border-b border-[#E2EAE4] pb-4">
           <span className="flex items-center gap-2.5 font-display text-lg font-bold text-[#14532D]">
-            <AgriGoLogo className="h-6 w-6" />
+            <AgriGoLogo className="h-8 w-8" />
             AgriGo
           </span>
           <button
@@ -306,7 +306,7 @@ export const Header: React.FC<{
             }}
             className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-[#14532D] transition-opacity hover:opacity-90 whitespace-nowrap shrink-0"
           >
-            <AgriGoLogo className="h-7 w-7" />
+            <AgriGoLogo className="h-9 w-9" />
             AgriGo
           </a>
 

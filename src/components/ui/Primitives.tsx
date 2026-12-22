@@ -4,28 +4,12 @@ import { useMediaUrl } from '../../lib/media';
 import { CATEGORY_IMAGES } from '../../lib/constants';
 import type { ProductCategory, VerificationStatus } from '../../lib/types';
 
-export const AgriGoLogo: React.FC<{ className?: string }> = ({ className = 'h-7 w-7' }) => (
-  <svg
-    viewBox="0 0 40 40"
-    fill="none"
-    aria-hidden="true"
-    className={className}
-  >
-    <rect width="40" height="40" rx="11" fill="#15803D" />
-    <path
-      d="M20 30V17.5M20 17.5C20 11.8 24.4 9 29.8 9C29.8 14.8 26.6 17.5 20 17.5ZM20 21C20 16.2 16.2 12.8 10.2 12.8C10.2 18.4 13.7 21 20 21Z"
-      stroke="#FFFFFF"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M11.5 30.5C14.5 28.4 17.2 27.6 20 27.6C22.8 27.6 25.5 28.4 28.5 30.5"
-      stroke="#FCD34D"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-    />
-  </svg>
+export const AgriGoLogo: React.FC<{ className?: string }> = ({ className = 'h-8 w-8' }) => (
+  <img
+    src="/assets/aistudio/AgriGo_Farmer_Mascot_Thumbs_Up_d91cd7e6.png"
+    alt="AgriGo logo"
+    className={`${className} shrink-0 rounded-full bg-white object-cover ring-1 ring-[#E2EAE4] shadow-[0_2px_8px_-2px_rgba(17,30,21,0.16)]`}
+  />
 );
 
 export const SectionHeader: React.FC<{

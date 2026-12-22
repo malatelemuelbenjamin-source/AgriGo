@@ -27,7 +27,7 @@ export const Footer: React.FC<{ onNavigate: (path: string) => void }> = ({ onNav
             }}
             className="inline-flex items-center gap-2.5 font-display text-xl font-bold text-[#14532D]"
           >
-            <AgriGoLogo className="h-7 w-7" />
+            <AgriGoLogo className="h-9 w-9" />
             AgriGo
           </a>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#4B5D51]">
